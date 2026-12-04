@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;none&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; frame-src https://www.youtube-nocookie.com">
+  <meta name="referrer" content="no-referrer">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Performance Guide · Cube 2 Sauerbraten</title>
+<link href="/cube-engine-mirror/assets/favicon.ico" rel="icon"/>
+<link href="/cube-engine-mirror/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead engine-masthead">
+    <div class="masthead-lockup">
+      <a class="engine-wordmark" href="/cube-engine-mirror/cubeengine/">Cube Engine Games</a>
+      <img class="mirror-mark" src="/cube-engine-mirror/assets/subtitle.png" alt="Un-official Mirror" width="761" height="86">
+    </div>
+  </header>
+  <div class="site-layout">
+    <nav class="legacy-nav" aria-label="Main navigation">
+      <a href="/cube-engine-mirror/cubeengine/"><img src="/cube-engine-mirror/assets/cubeicon_home.gif" alt="">Home</a>
+      <a href="/cube-engine-mirror/cubeengine/cube/"><span class="legacy-cube-mark" aria-hidden="true"></span>Cube</a>
+      <a href="/cube-engine-mirror/"><span class="legacy-cube2-mark" aria-hidden="true"></span>Cube 2</a>
+      <a href="/cube-engine-mirror/cubeengine/files/"><img src="/cube-engine-mirror/assets/cubeicon_files.gif" alt="">Files</a>
+      <a href="/cube-engine-mirror/cubeengine/source/"><span class="legacy-code-mark" aria-hidden="true"></span>Source Code</a>
+      <a href="/cube-engine-mirror/cubeengine/docs/"><img src="/cube-engine-mirror/assets/book.gif" alt="">Docs</a>
+      <a href="/cube-engine-mirror/wiki/" aria-current="location"><img src="/cube-engine-mirror/assets/wiki.gif" alt="">Wiki</a>
+      <a href="/cube-engine-mirror/wiki/FAQ.html"><img src="/cube-engine-mirror/assets/questionmark.gif" alt="">FAQ</a>
+    </nav>
+    <main class="site-panel doc wiki-article" id="main">
+      <div class="wiki-layout">
+        <aside class="wiki-sidebar">
+          <div class="wiki-sidebar-desktop">
+            <p class="wiki-sidebar-title">Wiki topics</p>
+            <nav class="wiki-nav" aria-label="Wiki topics">
+      <ul><li><a href="/cube-engine-mirror/wiki/">Wiki home</a></li></ul>
+      <section>
+        <h2>Getting started</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Install_Guide.html">Installation</a></li><li><a href="/cube-engine-mirror/wiki/Beginners_Guide.html">Beginner’s guide</a></li><li><a href="/cube-engine-mirror/wiki/FAQ.html">Frequently asked questions</a></li><li><a href="/cube-engine-mirror/wiki/Performance_Guide.html" aria-current="page">Performance</a></li></ul>
+      </section>
+      <section>
+        <h2>Gameplay</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Singleplayer_Guide.html">Single-player</a></li><li><a href="/cube-engine-mirror/wiki/Multiplayer_Guide.html">Multiplayer</a></li><li><a href="/cube-engine-mirror/wiki/Videos.html">Community videos</a></li></ul>
+      </section>
+      <section>
+        <h2>Mapping and scripting</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Mapping_and_Editing.html">Mapping and editing</a></li><li><a href="/cube-engine-mirror/wiki/Cooperative_Editing.html">Cooperative editing</a></li><li><a href="/cube-engine-mirror/wiki/Distributing_Maps.html">Distributing maps</a></li><li><a href="/cube-engine-mirror/wiki/Scripting_Guide.html">Scripting</a></li></ul>
+      </section>
+      <section>
+        <h2>Models and animation</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/MD3_Export_From_Blender_Tutorial.html">Export static MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Blender_Animated_Md3_Export.html">Export animated MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Blender_to_MD5_to_Sauerbraten.html">Export MD5 models</a></li><li><a href="/cube-engine-mirror/wiki/Hudguns_with_Hands.html">HUD weapons with hands</a></li><li><a href="/cube-engine-mirror/wiki/Mr_Fixit.html">Mr. Fixit</a></li><li><a href="/cube-engine-mirror/wiki/Importing_md2_and_md3_files.html">Import MD2 and MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Creating_Ragdolls.html">Creating ragdolls</a></li><li><a href="/cube-engine-mirror/wiki/Eisenstern_Modelling.html">Eisenstern modelling</a></li></ul>
+      </section>
+      <section>
+        <h2>Modding and wiki</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Modding_Guide.html">Modding guide</a></li><li><a href="/cube-engine-mirror/wiki/Wiki_Guidelines.html">Wiki guidelines</a></li></ul>
+      </section>
+    </nav>
+          </div>
+          <details class="wiki-sidebar-mobile">
+            <summary>Wiki topics</summary>
+            <nav class="wiki-nav" aria-label="Wiki topics">
+      <ul><li><a href="/cube-engine-mirror/wiki/">Wiki home</a></li></ul>
+      <section>
+        <h2>Getting started</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Install_Guide.html">Installation</a></li><li><a href="/cube-engine-mirror/wiki/Beginners_Guide.html">Beginner’s guide</a></li><li><a href="/cube-engine-mirror/wiki/FAQ.html">Frequently asked questions</a></li><li><a href="/cube-engine-mirror/wiki/Performance_Guide.html" aria-current="page">Performance</a></li></ul>
+      </section>
+      <section>
+        <h2>Gameplay</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Singleplayer_Guide.html">Single-player</a></li><li><a href="/cube-engine-mirror/wiki/Multiplayer_Guide.html">Multiplayer</a></li><li><a href="/cube-engine-mirror/wiki/Videos.html">Community videos</a></li></ul>
+      </section>
+      <section>
+        <h2>Mapping and scripting</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Mapping_and_Editing.html">Mapping and editing</a></li><li><a href="/cube-engine-mirror/wiki/Cooperative_Editing.html">Cooperative editing</a></li><li><a href="/cube-engine-mirror/wiki/Distributing_Maps.html">Distributing maps</a></li><li><a href="/cube-engine-mirror/wiki/Scripting_Guide.html">Scripting</a></li></ul>
+      </section>
+      <section>
+        <h2>Models and animation</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/MD3_Export_From_Blender_Tutorial.html">Export static MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Blender_Animated_Md3_Export.html">Export animated MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Blender_to_MD5_to_Sauerbraten.html">Export MD5 models</a></li><li><a href="/cube-engine-mirror/wiki/Hudguns_with_Hands.html">HUD weapons with hands</a></li><li><a href="/cube-engine-mirror/wiki/Mr_Fixit.html">Mr. Fixit</a></li><li><a href="/cube-engine-mirror/wiki/Importing_md2_and_md3_files.html">Import MD2 and MD3 models</a></li><li><a href="/cube-engine-mirror/wiki/Creating_Ragdolls.html">Creating ragdolls</a></li><li><a href="/cube-engine-mirror/wiki/Eisenstern_Modelling.html">Eisenstern modelling</a></li></ul>
+      </section>
+      <section>
+        <h2>Modding and wiki</h2>
+        <ul><li><a href="/cube-engine-mirror/wiki/Modding_Guide.html">Modding guide</a></li><li><a href="/cube-engine-mirror/wiki/Wiki_Guidelines.html">Wiki guidelines</a></li></ul>
+      </section>
+    </nav>
+          </details>
+        </aside>
+        <div class="wiki-page">
+<p class="breadcrumb"><a href="/cube-engine-mirror/wiki/">Cube Wiki</a> / Performance Guide</p>
+<h1>Performance Guide</h1>
+    <div><p>A key part of a good gaming experience is performance. You want the most framerates you get out of a game. It can improve it's quality by several magnitudes
+</p>
+<details class="wiki-contents" id="toc"><summary>On this page</summary><div></div>
+<ul>
+<li><a href="#Steps_to_Increasing_Performance"> <span>Steps to Increasing Performance</span></a>
+<ul>
+<li><a href="#Player_Models"> <span>Player Models</span></a></li>
+<li><a href="#Resolution"> <span>Resolution</span></a></li>
+<li><a href="#Video_RAM"> <span>Video RAM</span></a></li>
+<li><a href="#Shaders"> <span>Shaders</span></a></li>
+<li><a href="#Antialiasing"> <span>Antialiasing</span></a></li>
+<li><a href="#Fullscreen_Shaders"> <span>Fullscreen Shaders</span></a></li>
+<li><a href="#VSync"> <span>VSync</span></a></li>
+<li><a href="#Color_Depth"> <span>Color Depth</span></a></li>
+<li><a href="#Water"> <span>Water</span></a></li>
+</ul>
+</li>
+</ul>
+</details>
+<h2><span id="Steps_to_Increasing_Performance">Steps to Increasing Performance</span></h2>
+<p>Things you can change that either affect your performance or your visual quality, in order of importance:
+</p>
+<h3><span id="Player_Models">Player Models</span></h3>
+<p>If you are using an Intel GMA chipset, then certain player models will be much faster to render than others. Use the "Ogro" player model, which can be selected in the <i>options</i> menu, or you may choose him from the Sauerbraten console by typing <tt>/playermodel 2</tt>.
+</p><p>Also, if you are using an Intel GMA chipset, turn off stencil shadows by going to the <i>options</i> menu, then under the <i>gfx</i> tab make sure the <i>stencil shadows</i> option is off. You may alternatively shut these off from the Sauerbraten console by typing <i>/dynshadow 0</i>.
+</p>
+<h3><span id="Resolution">Resolution</span></h3>
+<p>Your resolution has the largest effect on performance. Change it in the <i>options</i> menu under the <i>res</i> tab, or force it explicitly on the command-line with <i>sauerbraten.bat</i> (Windows) or <i>sauerbraten_unix</i> (Linux/BSD/etc) in the base game folder (the <tt>-w</tt> and <tt>-h</tt> options, try <tt>-w640 -h480</tt> for example). If you have an extremely low framerate, lowering the resolution will have immediate effects.
+</p>
+<h3><span id="Video_RAM">Video RAM</span></h3>
+<p>If you are using an older video card with 64 MB or less of video RAM (skip this section if you have more), then before you do anything else, first try enabling S3 texture compression (if your 3D card supports it) with the console command <tt>/texcompress 128</tt>. However, if your card does not support S3 texture compression, then add the following line to your <i>autoexec.cfg</i> file: <tt>maxtexsize 128</tt>
+</p><p>Texture compression should be tried first. However, if that fails, the <tt>maxtexsize</tt> variable will limit the size of textures to be no larger than 128 by 128, scaling them down if necessary. Either one will use much less video RAM. If a map uses more textures space than you have available video RAM, then you will notice huge slowdowns.
+</p>
+<h3><span id="Shaders">Shaders</span></h3>
+<p>Unless you have the latest and greatest card, shaders will hurt your framerate. Turn them off either by going to the <i>options</i> menu and under the <i>gfx</i> tab ensuring the <i>shaders</i> checkbox is off, or by adding the flag <i>-f0</i> to your command line.
+</p><p>Note that if your card doesn't support them, they will be turned off automatically already. You can also selectively turn off some shaders by making sure the <i>low detail</i> option is checked next to the <i>shaders</i> option in the menus described above, or by setting the <i>shaderdetail</i> console variable with values 0 through 3 (i.e. <i>/shaderdetail 1</i>), with lower values meaning fewer fancy visual effects. Using a low <i>shaderdetail</i> value can make shaders perform quite well on low end cards.
+</p>
+<h3><span id="Antialiasing">Antialiasing</span></h3>
+<p>While <tt>-a4</tt> (on the command line, may also be modified by graphics drivers) will look fantastic, especially at the lower resolutions, for max performance it should be left at the default (<tt>-a0</tt>).
+</p>
+<h3><span id="Fullscreen_Shaders">Fullscreen Shaders</span></h3>
+<p>Do not turn full screen shaders like bloom on (in the menu) unless you have one of the latest cards.
+</p>
+<h3><span id="VSync">VSync</span></h3>
+<p>Turn off vertical sync (in your graphics driver options) for slightly less hiccup in framerate (at the cost of potential visual tearing).
+</p>
+<h3><span id="Color_Depth">Color Depth</span></h3>
+<p>Changing to <tt>-b16</tt> (16 bits per pixel) can give you quite a performance boost (but mainly only on older hardware). If you use <i>-b16</i>, be sure to use <i>-z24</i> too (a 24 bit depth buffer won't hurt your performance, but setting it to 16 will lead to bad visuals, flickering lines, sparks, and possibly even compromised depth perception which is noticable when trying to shoot). Most graphics card automatically change to 16 bit depth buffering when using 16 bit colour depth, so make sure you use <i>-z24</i> to prevent this.
+</p>
+<h3><span id="Water">Water</span></h3>
+<p>If water shaders are slowing you down, go to the <i>options</i> menu and then under the <i>gfx</i> tab try turning off the <i>reflection</i> and <i>refraction</i> checkboxes in the <i>water</i> options. You may also toggle these off from the console with <tt>/waterreflect 0</tt> and <tt>/waterrefract 0</tt>.
+</p>
+
+
+</div><div class="wiki-section-links"><a href="/cube-engine-mirror/wiki/">Wiki index</a><a href="/cube-engine-mirror/docs/">Game and engine documentation</a></div>
+</div>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">Unofficial mirror of Cube Engine Games</footer>
+</body>
+</html>

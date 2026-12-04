@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Multiplayer Guide · Cube 2 Sauerbraten</title>
+<link href="/assets/favicon.ico" rel="icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="site-panel doc wiki-article" id="main">
+<p class="breadcrumb"><a href="/wiki/">Cube Wiki</a> / Multiplayer Guide</p>
+<h1>Multiplayer Guide</h1>
+    <div><details class="wiki-contents" id="toc"><summary>On this page</summary><div></div>
+<ul>
+<li><a href="#Introduction"> <span>Introduction</span></a>
+<ul>
+<li><a href="#Settings"> <span>Settings</span></a></li>
+<li><a href="#Ogros.27_Etiquette_Reference"> <span>Ogros' Etiquette Reference</span></a></li>
+<li><a href="#Finding_a_Game"> <span>Finding a Game</span></a></li>
+</ul>
+</li>
+<li><a href="#Game_Modes"> <span>Game Modes</span></a>
+<ul>
+<li><a href="#Changing_Modes_and_Maps"> <span>Changing Modes and Maps</span></a></li>
+<li><a href="#Master_Mode"> <span>Master Mode</span></a></li>
+<li><a href="#Team_Modes"> <span>Team Modes</span></a></li>
+</ul>
+</li>
+<li><a href="#Server_Hosting"> <span>Server Hosting</span></a>
+<ul>
+<li><a href="#Setup"> <span>Setup</span></a></li>
+<li><a href="#Player_VS._Speed"> <span>Player VS. Speed</span></a></li>
+<li><a href="#Configuration"> <span>Configuration</span></a></li>
+<li><a href="#Public_or_Private.3F"> <span>Public or Private?</span></a></li>
+<li><a href="#Router_and_Ping_Response"> <span>Router and Ping Response</span></a></li>
+<li><a href="#LAN_Play"> <span>LAN Play</span></a></li>
+<li><a href="#Internet_Play"> <span>Internet Play</span></a></li>
+</ul>
+</li>
+</ul>
+</details>
+<h2><span id="Introduction">Introduction</span></h2>
+<p>Before you start to play online you should have taken some time to setup your game.
+</p>
+<h3><span id="Settings">Settings</span></h3>
+<p>Apart from having appropriate graphics settings for your computer -- to maximize the games speed while balancing visuals -- refer to the <a href="/wiki/Performance_Guide.html">Performance Guide</a> for this -- you should also have a unique name so that others can recognize you.
+</p><p><span id="OER"></span><span id="etiquette"></span>
+</p>
+<h3><span id="Ogros'_Etiquette_Reference"></span><span id="Ogros.27_Etiquette_Reference">Ogros' Etiquette Reference</span></h3>
+<p>The ogros have an evolutionary history, a society -- hence some etiquette:
+</p>
+<ul><li>End-of-match: the traditional shorthand gg can mean anything from good game to gross gore. Say it, it's traditional!</li>
+<li>Team killing: When joined up into teams, it's considered polite to mumble "tk" after TKing as soon as the situation permits.</li>
+<li>Voting: if a vote was called, but you prefer playing as is, say so too! If you are master talk to players about which maps they'd like to play!</li>
+<li>Kick/ban/locked/mastermode: masters shouldn't abuse their powers, players shouldn't nag masters -- just accept it if a master allows you as a spectator only!</li>
+<li>Join/disconnect: it would be polite to annouce yourself on join with at least saying "hi", and "bye" before leaving.</li></ul>
+<h3><span id="Finding_a_Game">Finding a Game</span></h3>
+<p>Go to the multiplayer menu, and <i>update from the master server</i>. You will then see the current online games.
+</p><p>The server browser displays enough basic information about a respective game to help you choose the right server for yourself. Take note of indicators for private and locked mastermodes (where it shows "P" or "L" next to number of players).
+</p>
+<h2><span id="Game_Modes">Game Modes</span></h2>
+<p>The game runs in a range of different modes. Internally they are mapped to the indexes [-2 .. 0 .. 13], with modes less than zero being the <a href="/wiki/Singleplayer_Guide.html">Singleplayer</a> modes. The modes all have their own little special flavor, so you have -- in theory -- 16 different games instead of just one -- though technically, 15 games and a cooperative editing mode. The Trooper Edition (March 5, 2009) has brought some new ones.
+</p><p>The current multiplayer modes are 0-13, with the special <tt>mode 1</tt> - for coop-edit.
+Singleplayer modes all have a negative index - also don't forget your aliases (like <tt>sp</tt>, <tt>ffa</tt>, <tt>insta</tt>, ...)
+</p><p><br/>
+For completeness we'll list the SinglePlayer modes here too, which of course aren't available during a multiplayer game.
+</p>
+<table>
+<tbody><tr>
+<td>
+</td>
+<td>name
+</td>
+<td>description
+</td></tr>
+<tr>
+<td>-5
+</td>
+<td>SlowMo-SP
+</td>
+<td>slow-motion singleplayer -- speed changes according to your health
+</td></tr>
+<tr>
+<td>-4
+</td>
+<td>SlowMo-DMSP
+</td>
+<td>slow-motion singleplayer deathmatch -- speed changes according to your health
+</td></tr>
+<tr>
+<td>-3
+</td>
+<td>DemoPlayback
+</td>
+<td>this mode is used to playback demos -- see Demo Recording
+</td></tr>
+<tr>
+<td>-2
+</td>
+<td>SP
+</td>
+<td>basic singleplayer
+</td></tr>
+<tr>
+<td>-1
+</td>
+<td>DMSP
+</td>
+<td>singleplayer deathmatch
+</td></tr></tbody></table>
+<p>Of course all (legal) modes are available via the voting menu.
+</p>
+<table>
+<tbody><tr>
+<td>
+</td>
+<td>name
+</td>
+<td>description
+</td></tr>
+<tr>
+<td>0
+</td>
+<td>ffa
+</td>
+<td>Your basic FPS-game mode. With items spawning, respawning, and players just fragging away. FFA stands for free-for-all.
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>coopedit
+</td>
+<td>Cooperative editing in-game, for more information on this mode, refer to the <a href="/wiki/Cooperative_Editing.html">Cooperative Editing</a>
+</td></tr>
+<tr>
+<td>2
+</td>
+<td>ffa/duel
+</td>
+<td>same as ffa/default
+</td></tr>
+<tr>
+<td>3
+</td>
+<td>teamplay
+</td>
+<td>basic teamplay mode
+</td></tr>
+<tr>
+<td>4
+</td>
+<td>instagib
+</td>
+<td>Your classic 1-shot-1-kill type of game, no items spawn in this mode - it's just movement and aiming that can keep you alive longer than your enemy. Players respawn right away after being fragged. Your only weapons are a rifle with 100 shots, and your fist - which does for quick frags when up close to your enemy, since it's "rate of fire" is more rapid.
+</td></tr>
+<tr>
+<td>5
+</td>
+<td>instagib-team
+</td>
+<td>teamplay instagib.
+</td></tr>
+<tr>
+<td>6
+</td>
+<td>efficiency
+</td>
+<td>You spawn with a random subset of ammunition, thus giving you a temporary assignment (especially in team mode) or simply forcing a certain tactical approach on you. Players respawn right away after being fragged.
+</td></tr>
+<tr>
+<td>7
+</td>
+<td>efficiency team
+</td>
+<td>teamplay efficiency.
+</td></tr>
+<tr>
+<td>8
+</td>
+<td>capture
+</td>
+<td>This is a completely different approach to your regular capture: For starters, frags are not counted at all. The goal is to keep certain bases under your control for as long as possible. Your team is continously awarded points for each base it has currently captured - the more bases you hold for a longer time the more your teams score will increase. If your team manages to capture all bases on the map the match is ended, otherwise it ends after the 15 minute timelimit. When you have been fragged you will stay in limbo for 10 seconds before attempting to spawn next to one of your teams bases, preferrably the one closest to your enemies. This mode is akin to the Domination mode found in Unreal Tournament.
+</td></tr>
+<tr>
+<td>9
+</td>
+<td>instacapture
+</td>
+<td>capture with instagib
+</td></tr>
+<tr>
+<td>10
+</td>
+<td>regencapture
+</td>
+<td>like capture but without a respawn timer and the bases you own regenerate your health, armour and ammo when you stand close
+</td></tr>
+<tr>
+<td>11
+</td>
+<td>tactics
+</td>
+<td>tactics
+</td></tr>
+<tr>
+<td>12
+</td>
+<td>tactics-team
+</td>
+<td>
+</td>
+<td>teamplay tactics
+</td></tr></tbody></table>
+<p><span id="vote"></span>
+</p>
+<h3><span id="Changing_Modes_and_Maps">Changing Modes and Maps</span></h3>
+<p>When playing online you can change the current mode and current map being played by voting for a new game. This is done either via the menu or by simply typing the command to the console (which is easier to show here).
+</p>
+<pre>/insta curvedm
+</pre>
+<p>Or in full..
+</p>
+<pre>/mode 4; map curvedm
+</pre>
+<p>This will vote for an <i>instagib</i> match on the map <i>curvedm</i> ("Curves That Kill").
+</p><p>The predefined aliases of release 2006-12-04 are:
+</p>
+<pre>sp      = [ mode -2; map $arg1 ]
+dmsp    = [ mode -1; map $arg1 ]
+ffa     = [ mode  0; map $arg1 ]
+coop    = [ mode  1; map $arg1 ]
+insta   = [ mode  4; map $arg1 ]
+capture = [ mode 12; map $arg1 ]
+</pre>
+<p><span id="master"></span>
+</p>
+<h3><span id="Master_Mode">Master Mode</span></h3>
+<p>The MASTER is in control of the game.
+</p><p>MasterMode can be set to :
+</p>
+<ul><li>0 : OPEN - no special features</li>
+<li>1 : VETO - if the MASTER votes, the vote is automatically accepted</li>
+<li>2 : LOCKED - future connects go into SPECTATOR</li>
+<li>3 : PRIVATE - future connects are disabled</li></ul>
+<p>Only the MASTER is able to move SPECTATORS back into the game or KICK people.
+A kicked player will not be allowed to reconnect until the server goes empty thus emptying the ban-list or until the master issues the command <tt>clearbans</tt> manually.
+</p><p>The master has a range of commands at his disposal :
+</p>
+<ul><li><tt>setmaster 1|0</tt> : claim or relinquish MASTER</li>
+<li><tt>mastermode 0|1|2|3</tt> : set the mastermode (see above)</li>
+<li><tt>spectator B N</tt> : with 1 for on, 0 for off will set/unset SPECTATOR for player N.</li>
+<li><tt>setteam N T</tt> : forcibly sets player N on team T</li>
+<li><tt>kick N</tt> : kick a player by name or client-id (visible for MASTER on score-table)</li></ul>
+<p>If you are MASTER you will see the clients ID behind their names on the scoreboard,
+other players will see your name in green so they know who is MASTER.
+</p><p>The MASTER should use his powers wisely.
+Don't kick people randomly and don't switch map/mode without a good reason - especially if the other players are busy enjoying the current game. Even though you can use your VETO power to overrule everybody else. If you abuse your powers, chances are the players will change to another server to free themselves from your oppressive rule.
+</p>
+<h3><span id="Team_Modes">Team Modes</span></h3>
+<p>All multiplayer ogros/ironsnouts are either enemies or teammates.
+The red ones are enemies,
+the blue ones are on your team.
+In <i>capture</i> mode this is also true for the radar blips.
+Team names are just that, even if you are on <i>team red</i> your team-mates show up in blue!
+</p><p>Currently the two default teams are <i>good</i> and <i>evil</i>.
+</p><p><figure><a href="/assets/wiki/wiki-09-Ogros.jpg"><img alt="Sauerbraten characters labelled as allies and enemies" height="384" loading="lazy" src="/assets/wiki/wiki-09-Ogros.jpg" width="512"/></a><figcaption>Sauerbraten characters labelled as allies and enemies</figcaption></figure>
+</p><p>In certain cases you will be auto-assigned to a team,
+so be sure not to be too fixed on certain playernames ... shoot the red guys!
+</p><p><tt>SP:SinglePlayer .. you'll never <b>fight</b> one of these in a multiplayer match</tt>
+</p><p>Note : the ogro will be replaced by ironsnout in the release after 2007-05-13 ("spring").
+</p><p><span id="hosting"></span>
+</p>
+<h2><span id="Server_Hosting">Server Hosting</span></h2>
+<h3><span id="Setup">Setup</span></h3>
+<p>If you want to host your own server you should be sure to have setup your network accordingly.
+To enable access from a WAN (read internet) your routing needs to forward the games ports (see below); for LAN gaming see the following section about <a href="/wiki/Multiplayer_Guide.html#LAN">local network gaming</a>.
+</p>
+<h3><span id="Player_VS._Speed">Player VS. Speed</span></h3>
+<p>A home DSL connection upstream is rumoured to be sufficient to host a 6-player-server, this is currently standard for a server without stating another number in the passed parameters ("-cX" for X players), it used to be 4 before we got a good overhaul on the network code, which slimmed down the packets nicely. Another feat brought to you by the dilligent team of developers behind your favourite multiplayer fps game!
+</p><p><span id="config"></span>
+</p>
+<h3><span id="Configuration">Configuration</span></h3>
+<p>For a complete list of parameters always check the documentation: docs/config.html under section <i>command line options</i>,
+also read up on stuff you can do in docs/game.html (bottom).
+</p><p>Take note of the possibility to set a master-password, which will give you MASTER even though somebody else already is. Because you know the servers master-password. Use comand line param <i>-pS</i> for this, where "<i>S</i>" is your password, this is never sent to any clients.
+</p><p>If you are unsure as how to setup your network &amp; firewall correctly, there are some useful hints in the following paragraphs. We can't explain every little detail about this complex subject and encourage you to use the rest of the documentation for additional help!
+</p><p><span id="registration"></span>
+</p>
+<h3><span id="Public_or_Private?"></span><span id="Public_or_Private.3F">Public or Private?</span></h3>
+<p>If you do not want your server to be registered on the masterserver then simply point it to a non-working masterserver, most common would be <i>-mlocalhost</i>. By default the official masterserver is contacted and will, if traffic is found possible, then add your server for everbody updating their serverbrowser menu.
+</p><p><span id="router"></span>
+</p>
+<h3><span id="Router_and_Ping_Response">Router and Ping Response</span></h3>
+<p>If you get a message like "<i>server did not respond to ping</i>" your ports aren't being forwarded correctly yet. On the forum a lot of router issues were resolved by pointing to portforward.com. Unfortunately a number of ISPs seem to hand out routers that are incapable of forwarding ports, if you have been given such a device you will, sadly, not be able to host a server.
+</p><p>The UDP ports you need to forward (or DNAT) to your local box (running the server) are <i>28785</i> and <i>28786</i>.
+</p><p><span id="LAN"></span>
+</p>
+<h3><span id="LAN_Play">LAN Play</span></h3>
+<p>On your LAN the limit of players will probably only depend on the processing power of the hosting server. Use the "-cX" parameter to enable a maximum of X players, the default assumes a WAN setup, so is far lower than you'd like. The clients can use:
+</p>
+<pre>/lanconnect
+</pre>
+<p>To connect to this server easily.
+</p><p>If you are preparing for a LAN-party you might want to take some time to distribute common keybindings and/or integrate this into the menu for all players.
+</p><p><span id="WAN"></span>
+</p>
+<h3><span id="Internet_Play">Internet Play</span></h3>
+<p>If you are playing on the internet you should be aware that sometimes players might be cheating.
+This is a problem that arises with every game to some degree, open source makes this issue maybe even more relevant.
+</p><p>The way to protect from cheaters, or simply keeping "your" game under control - is using a MASTER.
+The MASTER player will be colourized in the SCORE table, so you can contact this player in case you have any issues with the current game.
+</p><p>Voting can be forced by the MASTER (requires mastermode 1 (VETO)), the MASTER can also set the game to be LOCKED (future connects go directly into SPECTATOR) or even set the game to PRIVATE mode, which bans all future connects. See the <a href="/wiki/Multiplayer_Guide.html#master">MASTER description</a> for details.
+Regular voting works by somebody calling a mode and map - which will be output on every players console.
+</p><p><br/>
+If you agree you should simply call the same mode/map combination (e.g. via the multiplayer menu or by typing in manually). As soon as more than 50% of the players have agreed the game will switch to the desired mode/map combination.
+</p>
+
+
+</div><div class="wiki-section-links"><a href="/wiki/">Wiki index</a><a href="/docs/">Game and engine documentation</a></div>
+</main>
+</body>
+</html>

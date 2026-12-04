@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube manual · Cube Engine</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <main id="main" class="site-panel doc">
+    <p class="breadcrumb"><a href="/cubeengine/cube/">Cube</a> / Manual</p>
+    <h1>Cube manual</h1>
+    <nav class="cube-manual-nav" aria-label="Cube manual"><a href="/cubeengine/cube/manual/" aria-current="page">Overview</a><a href="/cubeengine/cube/manual/config.html">Configuration</a><a href="/cubeengine/cube/manual/game.html">Gameplay</a><a href="/cubeengine/cube/manual/editing.html">Map editing</a><a href="/cubeengine/cube/manual/editref.html">Editing reference</a><a href="/cubeengine/cube/manual/history.html">Release history</a></nav>
+    <div class="cube-manual-chapter">
+      <p>
+					<h2>Aardappel's tiny game engine</h2><div class="manual-part"> Cube is a tiny game engine hosting a singleplayer/multiplayer fps 
+										game (see features below). You will want to read (roughly this order):
+										<ul>
+											<li>
+												<a href="/cubeengine/cube/manual/config.html">config</a>: on running the game, the 
+											FAQ, and configuring it for your machine
+											</li><li>
+												<a href="/cubeengine/cube/manual/game.html">game</a>: information on gameplay
+											</li><li>
+												<a href="/cubeengine/cube/manual/editing.html">editing</a>: map making tutorial
+											</li><li>
+												<a href="/cubeengine/cube/manual/editref.html">reference</a>: map making reference
+											</li><li>
+												<a href="/cubeengine/cube/manual/history.html">history</a>: for seeing latest changes</li>
+										</ul>
+										note well: the engine is VERY different from any engine you have seen before. 
+										Failure to read the documentation in its entirety may cause you to:
+										<ul>
+											<li>
+											miss out on the cool features.
+											</li><li>
+											run it in an unoptimal way for your system.
+											</li><li>
+												conclude it "sucks" prematurely.</li>
+										</ul>
+										thanks :)
+										<p>
+										Wouter van Oortmerssen aka Aardappel
+										</p><p><a href="/cubeengine/">http://www.cubeengine.com/</a> (&lt;- cube 
+											message board etc). 
+											<br/>
+										a a r d a p p e l A T g m a i l D O T c o m
+										</p><p>
+									
+				</p>
+				</div><h2>Current features</h2><div class="manual-part">
+							<ul>
+								<li>
+								automatic LOD on the whole map allowing for configurable fps / visual quality 
+								tradeoff on any hardware.
+								</li><li>
+								very high precision _dynamic_ occlusion culling.
+								</li><li>
+								simplistic but effective lighting, that can do _dynamic_ soft shadows &amp; 
+								lights.
+								</li><li>
+								in-engine editing of the world geometry in full 3D, even networked with 
+								multiple people (coop editing, a first!).
+								</li><li>
+								no map precompilation of any kind needed, everything is dynamic &amp; instant.
+								</li><li>
+								simplistic quad-tree world structure, with slopes (heightfields with caps), 
+								slants, water, and mapmodels.
+								</li><li>
+								robust collision detection &amp; physics
+								</li><li>
+								client/server networking, demo recording, master server / server browser
+								</li><li>
+								singleplayer &amp; multiplayer FPS game (weapons, items, many game modes, 
+								monsters, triggers) with savegames.
+								</li><li>
+								mini scripting language
+								</li><li>
+							comes with full source code under the ZLIB license! </li></ul></div><h2>Thanks go to all contributors:</h2><div class="manual-part">
+							<ul>
+								<li>
+								eihrul (Lee Salzman) for his great network library, *nix ports, and extensive 
+								testing.
+								</li><li>
+								goetz (Johannes Hupp) for his endless map collection.
+								</li><li>
+								metlslime (John Fitzgibbons) for the metl1/2/3 maps, models, textures, and lots 
+								of feedback
+								</li><li>
+								sleepwalker (Kristian Duske) for his cube messageboard, hosting, master server, 
+								testing and feedback.
+								</li><li>
+								Lukas Zapletal &amp; Ludek Horacek (pingpong) for their cube soundtrack
+								</li><li>
+								Fanatic (Marc A. Pullen) for his soundtrack and maps
+								</li><li>
+								dcp (Dietmar Pier) for his extensive set of mapmodels
+								</li><li>
+								Brendan Burns for his MacOSX port
+								</li><li>
+								Gomjabbar, RPG, pushplay, SirLiveAlot, kdoom (Kurt Kesler), KREiM, JCDPC, 
+								mitaman, nieb, fanatic, dcp, spentron, jf, Makke, driAn, Piglet, Rick Clark, 
+								zippie, gibbie, Tarin, Lu-Wang, Bal, Grindspire, Gleeb and Dave Bulow for their 
+								maps and feedback.
+								</li><li>
+								maj, cybear, paul, and all the other #terrafusion people for their testing 
+								&amp; feedback.
+								</li><li>
+								DarthVim for his hudguns.
+								</li><li>
+								DaMaul &amp; Lu-Wang for their game music.
+								</li><li>
+								Sock (http://www.planetquake.com/simland) for his brilliant egyptian &amp; tech 
+								textures
+								</li><li>
+								Iikka "Fingers" Keranen (www.digital-eel.com/surface) for his ikbase &amp; ik2k 
+								textures
+								</li><li>
+								Than (www.planetquake.com/cesspit) for his textures and feedback
+								</li><li>
+								Remedy Entertainment Ltd, for being so generous to make their Max Payne 
+								textures freely available.
+								</li><li>
+								Seth &amp; Ulrich Galbraith (http://www.planetquake.com/simitar) for their GPL 
+								models
+								</li><li>
+								Brian "EvilBastard" Collins, Conrad, Magarnigal, Psionic, James Green, Andreas 
+								Möller, Ryan Butts &amp; Jeramy Cooke for their q2 player models
+								</li><li>
+									the SDL team (www.libsdl.org), and the FMOD people (www.fmod.org) for their 
+									indispensable libraries</li></ul>
+							<p>
+						 </p></div><h2>License:</h2><div class="manual-part"> Cube is freeware, you may use Cube for any purpose as long as 
+							you don't blame me for any damages incurred, and you may freely 
+							distribute the cube archive unmodified on any media. If you wish to use 
+							the cube source code in any way (available from where you got this), even just 
+							a mere build, read the readme.txt file carefully (ZLIB license).
+							<p>
+						 </p></div></p>
+		<p></p>
+    </div>
+  </main>
+</body>
+</html>

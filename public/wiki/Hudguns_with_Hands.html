@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Hudguns with Hands · Cube 2 Sauerbraten</title>
+<link href="/assets/favicon.ico" rel="icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="site-panel doc wiki-article" id="main">
+<p class="breadcrumb"><a href="/wiki/">Cube Wiki</a> / Hudguns with Hands</p>
+<h1>Hudguns with Hands</h1>
+    <div><p>Hello again and welcome to the Sauerbraten Wiki tutorial about exporting hudguns with hands through Blender. I will attempt to instruct you as to the process of importing hands and weapons into Sauerbraten from Blender. This tutorial assumes you have read and understand the <a href="/wiki/MD3_Export_From_Blender_Tutorial.html">Static MD3 Export</a> tutorial and the <a href="/wiki/Blender_Animated_Md3_Export.html">Blender Animated Md3 Export</a> tutorials. Lets also assume you have a set of mapped, textured and rigged hands and at least two mapped, textured and rigged weapons all in the same blender file.
+</p><p><i>Show below are the hands and the first weapon.</i>
+</p>
+<div><figure><a href="/assets/wiki/wiki-02-887px-Screenshota.png"><img alt="Textured hands and forearms in Blender" height="675" loading="lazy" src="/assets/wiki/wiki-02-887px-Screenshota.png" width="887"/></a><figcaption>Textured hands and forearms in Blender</figcaption></figure></div><div><figure><a href="/assets/wiki/wiki-03-883px-Screenshotb.png"><img alt="Textured blue HUD weapon in Blender" height="672" loading="lazy" src="/assets/wiki/wiki-03-883px-Screenshotb.png" width="883"/></a><figcaption>Textured blue HUD weapon in Blender</figcaption></figure></div>
+<p><br/>
+</p><p>Go to front view [keypad 1]. Align the hands and weapon as so. Be sure to keep the hands and weapons armatures separate. The reason will become apparent later. In the following picture you can get a general idea as to the position and scaling of the hands and weapons so they will appear correctly in Sauerbraten.
+</p>
+<div><figure><a href="/assets/wiki/wiki-04-887px-Screenshotd.png"><img alt="HUD weapon and hands with the X, Y, and Z axes labelled" height="675" loading="lazy" src="/assets/wiki/wiki-04-887px-Screenshotd.png" width="887"/></a><figcaption>HUD weapon and hands with the X, Y, and Z axes labelled</figcaption></figure></div>
+<p><br/>
+</p><p><br/>
+</p><p>The hands and weapon together are approximately 30 blender units long and 20 blender units high. Not shown is the top view which places the center of the weapon approximately 10 blender units to the right of the Y axis. Now we will affix empties or tags, as they are known in Sauerbraten, to both the weapon and the hands. Still in front view lets concentrate on the hands armature and pick a bone that most resembles a root bone. To this we will snap the cursor with [shift-s, cursor to selection].
+</p>
+<div><figure><a href="/assets/wiki/wiki-05-879px-Screenshotc.png"><img alt="Wireframe of the HUD weapon with the hand rig visible" height="669" loading="lazy" src="/assets/wiki/wiki-05-879px-Screenshotc.png" width="879"/></a><figcaption>Wireframe of the HUD weapon with the hand rig visible</figcaption></figure></div>
+<p><br/>
+</p><p>Parent the empty to said bone with [ctrl-p, parent to bone]. Name the empty something appropriate like 'tag_hands' for the time being. After having completed this step duplicate the empty. Remove the parent child relationship but keep the postion with [alt-p, clear and keep transformation]. Now select the root bone of the weapon and parent the empty to the bone with [ctrl-p, parent to bone]. Name the empty, 'tag_grenadelauncher' or something fitting. Don't worry too much about the axis of the empties yet as we will align them later. The finished step should look something like the picture on the next page;
+</p>
+<h2><span id="Next_Page">Next Page</span></h2>
+
+
+</div><div class="wiki-section-links"><a href="/wiki/">Wiki index</a><a href="/docs/">Game and engine documentation</a></div>
+</main>
+</body>
+</html>

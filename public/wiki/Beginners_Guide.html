@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Beginners Guide · Cube 2 Sauerbraten</title>
+<link href="/assets/favicon.ico" rel="icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="site-panel doc wiki-article" id="main">
+<p class="breadcrumb"><a href="/wiki/">Cube Wiki</a> / Beginners Guide</p>
+<h1>Beginners Guide</h1>
+    <div><p><span id="prepreq"></span>
+</p>
+<details class="wiki-contents" id="toc"><summary>On this page</summary><div></div>
+<ul>
+<li><a href="#Requirements"> <span>Requirements</span></a>
+<ul>
+<li><a href="#Graphics_Card"> <span>Graphics Card</span></a></li>
+<li><a href="#Platform_Dependencies"> <span>Platform Dependencies</span></a></li>
+</ul>
+</li>
+<li><a href="#Setup"> <span>Setup</span></a>
+<ul>
+<li><a href="#Downloads"> <span>Downloads</span></a></li>
+<li><a href="#Unzipping"> <span>Unzipping</span></a></li>
+<li><a href="#Basic_Configuration"> <span>Basic Configuration</span></a>
+<ul>
+<li><a href="#First_Time"> <span>First Time</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#Game_Modes"> <span>Game Modes</span></a>
+<ul>
+<li><a href="#A_Look_At_Single_Player"> <span>A Look At Single Player</span></a></li>
+<li><a href="#A_Look_At_MP"> <span>A Look At MP</span></a></li>
+<li><a href="#Eisenstern"> <span>Eisenstern</span></a></li>
+</ul>
+</li>
+<li><a href="#Help_On_Finding_Help"> <span>Help On Finding Help</span></a>
+<ul>
+<li><a href="#Grrr.21"> <span>Grrr!</span></a></li>
+<li><a href="#You.27ll_see.21"> <span>You'll see!</span></a></li>
+<li><a href="#Tutorials"> <span>Tutorials</span></a></li>
+<li><a href="#See.3F.21"> <span>See?!</span></a></li>
+</ul>
+</li>
+<li><a href="#Watch.21_Listen..._and_Learn.21"> <span>Watch! Listen... and Learn!</span></a></li>
+</ul>
+</details>
+<h2><span id="Requirements">Requirements</span></h2>
+<p>When you decide to try out Sauerbraten you should be aware of your operating system, your current graphics chipset (manufacturer and card name) and that this project is open-source and as such very much a work in progress.
+</p><p>Typically, to run Sauerbraten at playable speeds on minimum settings, you'll need at least:
+1GHz or higher CPU, 256MB RAM and a GeForce 4 MX or equivalent GPU.
+</p><p>For maximum settings, you'll need at least:
+2GHz or higher CPU, 512MB RAM and a GeForce 6600 or equivalent shader model 2.0 GPU.
+</p><p>Before you even download Sauerbraten, make sure you meet the above requirements and have the latest video card drivers installed for your OS. If you're on Linux, make sure you're not using MESA drivers, and if you're on Windows, make sure you're not using the generic drivers.
+</p>
+<h3><span id="Graphics_Card">Graphics Card</span></h3>
+<p>Be prepared that some graphics cards have problems running with the default configuration.
+You should then try to use all toggles to reduce rendering complexity and work yourself up.
+Some example combinations:
+</p>
+<ul><li>[maximum compatibility] : -w640 -h480 -b8 -z8 -a0 -f</li>
+<li>[nVidia bpp/z-buffer] : -w1024 -h768 -b16 -z24 -a1 -f1</li>
+<li>[full fledged] : -f3 -a4 -b24 -z24 -w1600 -h1200</li></ul>
+<p>See the <a href="/wiki/Performance_Guide.html">Performance Guide</a> for an in-depth view at what to tweak.
+</p>
+<h3><span id="Platform_Dependencies">Platform Dependencies</span></h3>
+<p>Due to platform dependencies some stuff works differently depending on your OS.
+For example on Linux and Mac OS X, users can dynamically change their screen resolution; on Windows this just isn't possible.
+Other aspects include driver issues, file formats (*.jpg, *.mp3) and naming (Pic1.jpg is <u>not</u> pic1.JPG)
+</p><p>If you are running Windows be sure to have most current driver for your graphics card installed,
+often ATI drivers have proven to be glitchy -- <a href="/wiki/Performance_Guide.html">Performance Guide</a> might help there!
+</p><p>If you are running Linux you should be sure that you have set up your system sufficiently to play,
+running "glxgears -info" can help and having other OpenGL and/or SDL based applications already working is a solid basis to encourage you to proceed here. If your running a 64-bit kernel you'll need to figure out wether to run in 32-bit emulation or if you can recompile the engine for your kernel.
+</p><p><span id="progstart"></span>
+</p>
+<h2><span id="Setup">Setup</span></h2>
+<p>First try running the game out-of-the-box, but in the long run you will want to optimize your setup to your hardware and personal preferences.
+There is a <a href="/wiki/Performance_Guide.html">plethora of settings</a> for you to do this.
+RTFM : config page
+</p><p>To run with these parameters call your systems shell script with them.
+</p>
+<ul><li>on UNIX: usage as usual for you.</li></ul>
+<p>Maybe you'd like to use some shell scripts to handle <i>sauerbraten_unix</i> for you,
+switching between different setups made easy and including a random start map selection.
+</p>
+<ul><li>on Windows : In case your in doubt : copy your sauerbraten.bat to sauerbraten_myconf.bat and edit with notepad/wordpad/equivalent</li></ul>
+<pre>@ECHO OFF
+REM -- default call
+REM bin\sauerbraten.exe -w1024 -h768 %1 %2 %3 %4 %5
+REM -- full fledged call
+REM bin\sauerbraten.exe -w1600 -h1200 -b24 -z24 -a4 -f3 %1 %2 %3 %4 %5
+REM -- minimalistic call
+REM bin\sauerbraten.exe -w800 -h600 -b8 -z16 -a0 -f -lpindakaas
+REM -- my call
+bin\sauerbraten.exe -w800 -h600 -b8 -z16 -a0 -f -lpindakaas
+</pre>
+<p>Later you might want to change the last line to your systems optimal settings.
+It often pays to not have any settings in sauerbraten.bat itself.
+Instead you could just call
+</p>
+<pre>bin\sauerbraten.exe %1 %2 %3 %4 %5
+</pre>
+<p>and add appropriate parameters to a range of links (*.lnk) - say on your Desktop -- like "Medium-Resolution Sauer", "minimal sauer", "EyeCandy", ...
+</p>
+<ul><li>On Mac: Launch Sauerbraten and choose some options, then click Play. To change other options you need to go to /Users/yourusername/Application Support/sauerbraten/autoexec.cfg and set options there using <a href="/wiki/Scripting_Guide.html">CubeScript</a>.</li></ul>
+<p><span id="download"></span>
+</p>
+<h3><span id="Downloads">Downloads</span></h3>
+<p>Click on the <a href="/files/">Files page</a> and select your mirror to download the installation file. Official clients exist for Windows 32-bit, UNIX, and Mac OS X 10.3 through 10.6 32-bit. Please pick a local mirror.
+</p><p><span id="unpacking"></span>
+</p>
+<h3><span id="Unzipping">Unzipping</span></h3>
+<ul><li>There is an installer wrapper for Windows, execute and follow the well known set of dialogs.</li>
+<li>On UNIX un-tar to your favourite location (say /usr/local/sauerbraten), chmod the binaries +x if required.</li>
+<li>Mac OS X: Double-click on the DMG, then move Sauerbraten(.app) to /Applications/ or wherever you keep your applications.</li></ul>
+<p><span id="autoexec"></span>
+</p>
+<h3><span id="Basic_Configuration">Basic Configuration</span></h3>
+<p>Manage your configuration via autoexec.cfg. If the file does not exist in your base installation folder then create it. Two lines are necessary:
+</p>
+<pre>name "unnamed"
+team "none"
+</pre>
+<p>Name is capped off at 15 characters, team at 4.
+</p><p>The engine first looks for config.cfg at launch. This is written at engine quit, so first time users will skip this step. If config.cfg is found, it is executed.
+If and only <i>if</i> the engine doesn't find config.cfg, it executes defaults.cfg, then autoexec.cfg. When a map is loaded, it's CFG file (if it exists) is loaded.
+</p><p>For a more complex setup you might like to try the scripts on quadropolis, which might help your scripting needs, although simple settings simply require a <i>COMMAND VALUE</i> line CubeScript (used by Sauerbraten too, though syntax (and of course command set) have evolved (and still are evolving)) can be used for a wide range of complex functions. The pre-gui-release meATpAk and the post-gui-release QCSP script packs aim at empowering even non-scripters to use these powers to their benefit.
+</p><p>Also check out the <a href="/wiki/Scripting_Guide.html">Scripting Guide</a> pages of this wiki.
+</p><p><span id="firstrun"></span>
+</p>
+<h4><span id="First_Time">First Time</span></h4>
+<ul><li>Windows 32-bit: Run the sauerbraten.bat</li>
+<li>UNIX: Run the ./sauerbraten_unix script from the base installation folder</li>
+<li>OS X: Click the Sauerbraten(.app) launcher and click Play</li></ul>
+<p>There are some external docs till this wiki contains that info too :
+Passa's (Win32) NewbieGuide and MeatROme's "Getting Started" Guide
+</p><p>When you run the game you will start up in the default map (2006-12-04 : metl4),
+the default mode is <tt>0</tt> - which stands for <tt>ffa/default</tt>.
+Let's try out some stuff:
+</p>
+<ul><li>press ESC -- the menu will pop up in front of your player. Select the "load map.." option</li>
+<li>select a map and explore it, do this with a couple of maps</li>
+<li>now open your console (need help? : Using the Console) and enter <tt>mode 4;map curvedm</tt></li>
+<li>you've just chosen the <tt>instagib</tt> mode on map curvedm</li>
+<li>select a mode/map combination via the menu ("multiplayer", "vote...", ...)</li>
+<li>now go into the multiplayer menu, select <tt>update server list from master server</tt> and select an appropriate server from the list</li>
+<li>if your first on the server you'll automatically set your current mode/map as the game on the server else you'll join whatever game is going on</li></ul>
+<p><span id="introRUN"></span>
+</p>
+<h2><span id="Game_Modes">Game Modes</span></h2>
+<p><span id="introSP"></span>
+</p>
+<h3><span id="A_Look_At_Single_Player">A Look At Single Player</span></h3>
+<p>The single player (SP) modes of Sauerbraten enable you to play offline against a range of monsters. Start your SP game via the menu or set your mode and an appropriate map by hand. Beware that the so-called <tt>Episode 1</tt> does not currently contain monsters. It is still WiP! The single maps for basic SP (<tt>mode -2</tt>) <i>do have</i> monsters, though; and you can play (almost) any map in DMSP (<tt>mode -1</tt>) against a horde of monsters matching your <tt>skill</tt> level.
+</p><p>In the basic SP mode (<tt>mode -2</tt>) which works more or less like in every other FPS -- you can pick up items only once and monsters stay killed; progress is controlled with respawn-points. Touching a respawn-point will set your next spawn to that location. If you get fragged by the monsters you will respawn inside the map, having lost all armour and some ammo, ut at least your previous incarnation has cleared the way a little. Your score is calculated as seconds you took to complete the map.
+Deaths, monsters left, accuracy, and a basic modifier for skill setting all get taken into account.
+</p><p>The SP DeathMatch mode (DMSP (<tt>mode -1</tt>) will work on any map - but some just won't cut it -- and will pit you against a number of monsters (10x skill) spawning at random points. If you die in this mode the ordeal repeats - either you beat the horde or you don't -- it's a DeathMatch!
+</p><p><span id="introMP"></span>
+</p>
+<h3><span id="A_Look_At_MP">A Look At MP</span></h3>
+<p>The integrated server browser is available via the "multiplayer.." menu, be sure to regularly update from master server.
+The list is sorted by ping for your convenience.
+A "<b>P</b>" next to the number of players indicates a <i>private server</i>.
+A "<b>L</b>" next to the number of players stands for <i>locked server</i>.
+For details see the <a href="/wiki/Multiplayer_Guide.html#master">mastermodes section</a> of the <a href="/wiki/Multiplayer_Guide.html">Multiplayer Guide</a>.
+</p><p><span id="introRPG"></span>
+</p>
+<h3><span id="Eisenstern">Eisenstern</span></h3>
+<p>Note: The below information may be outdated and may not apply to the most recent release. Eisenstern has only been included in CTF Edition and Trooper Edition.
+</p><p>You can have a look at what's cooking by running with a -grpg parameter included. So far only some NPC models are visible and the action menu is visible and ready for use. Attacking and trading has been implemented along with an inventory and monetary system, but there is no AI, so nothing fights back. Stay tuned for further progress and perhaps look at <a href="/wiki/Eisenstern_Modelling.html">Eisenstern Modelling</a>.
+</p><p><span id="help-yourself"></span>
+</p>
+<h2><span id="Help_On_Finding_Help">Help On Finding Help</span></h2>
+<h3><span id="Grrr!"></span><span id="Grrr.21">Grrr!</span></h3>
+<p>While getting to know a new piece of software it is often the case that you might need help with an aspect you (personally) don't find intuitive. This is perfectly natural and nothing to be ashamed of, but the way you go about <i>asking for help</i> can be! So here's some help on getting help:
+</p>
+<h3><span id="You'll_see!"></span><span id="You.27ll_see.21">You'll see!</span></h3>
+<p>First thing to do is try finding a help resource, try a Google search, try a lot of different combinations - try news- and code-searches too! Try searching this wiki, or the forums.
+</p><p>Your local manual is accessible via the README.html in your installation folder; the documentation is also available from <a href="/README.html">sauerbraten.org</a>.
+</p>
+<h3><span id="Tutorials">Tutorials</span></h3>
+<p>The Cube/Cube 2 community is the place to find guides and tutorials. Check out the guides on Quadropolis, or use one of the wiki pages below:
+</p>
+<ul><li><a href="/wiki/Mapping_and_Editing.html">Mapping and Editing</a></li>
+<li>CubeScript Tutorial</li>
+<li><a href="/wiki/Scripting_Guide.html">Scripting Guide</a></li>
+<li><a href="/wiki/Modding_Guide.html">Modding Guide</a></li></ul>
+<h3><span id="See?!"></span><span id="See.3F.21">See?!</span></h3>
+<p>The game is pretty straightforward to jump into, so some people seem to overlook the manual -- don't make that mistake! But in the end a lot of Sauerbraten know-how comes through actively experimenting with the engine; even more so since it is still under development and you might find something that you think should work differently ask in the forum or on IRC about it -- maybe it's a bug? Help the project if you can! Familiarize yourself with the different aspects that make up the game.
+From OGZ files to CFGs, from /data/ to /packages/base/.
+</p>
+<h2><span id="Watch!_Listen..._and_Learn!"></span><span id="Watch.21_Listen..._and_Learn.21">Watch! Listen... and Learn!</span></h2>
+<p>Even if we first off -- as always -- hint at RTFM.
+RTFM = Read The Fine Manual
+Even if we hint at R-ing TFM it seems impossible to stress it hard enough,
+Don't be a Help Vampire.
+</p><p>Another suggestion is to read the following article about <i>asking smart questions</i>,
+it's not associated with this project but is a general article about how to go about getting help on the interwebs.
+Do <i>not</i> contact the authors about Sauerbraten -- they're only trying to help you find help (in general), not for this project specifically.
+</p>
+<ul><li>[en] : How To Ask Questions The Smart Way</li>
+<li>[de] : Wie man Fragen richtig stellt</li>
+<li>[pt] : Como Fazer Perguntas Inteligentes</li>
+<li>[pl] : Jak mądrze zadawać pytania</li></ul>
+
+
+</div><div class="wiki-section-links"><a href="/wiki/">Wiki index</a><a href="/docs/">Game and engine documentation</a></div>
+</main>
+</body>
+</html>

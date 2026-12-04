@@ -1,0 +1,10 @@
+{
+  "name": "sauerbraten-unofficial-mirror",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  }
+}

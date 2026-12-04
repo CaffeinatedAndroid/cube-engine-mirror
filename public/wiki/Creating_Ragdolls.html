@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Creating Ragdolls · Cube 2 Sauerbraten</title>
+<link href="/assets/favicon.ico" rel="icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="site-panel doc wiki-article" id="main">
+<p class="breadcrumb"><a href="/wiki/">Cube Wiki</a> / Creating Ragdolls</p>
+<h1>Creating Ragdolls</h1>
+    <details class="wiki-contents" id="toc"><summary>On this page</summary><ul><li><a href="#Downloading_the_Editor">Downloading the Editor</a></li><li><a href="#Using_the_Editor">Using the Editor</a></li><li><a href="#More_Information">More Information</a></li></ul></details><div><p>Sauerbraten supports ragdolls for skeletally-animated models -- currently only MD5 models. These are specified by a ragdoll config file that is included in a model's config file.
+</p>
+<h2><span id="Downloading_the_Editor">Downloading the Editor</span></h2>
+<p>The ragdoll editor can be downloaded at http://sauerbraten.org/lee/ragdoll.tar.gz.
+</p>
+<h2><span id="Using_the_Editor">Using the Editor</span></h2>
+<p>See the included README.txt for basic information on keybinds for editing. Some additional stuff:
+</p><p>The <tt>savecfg</tt>/<tt>writecfg</tt> (*) command writes a sauerbraten-readable ragdoll.cfg file. Do this when you are finished.
+(*): some discussion arose as to which is the correct command to use, see here : Posts 13 &amp; 14 on http://cubeengine.com/forum.php?action=display_thread&amp;thread_id=2029
+</p><p>A useable ragdoll needs to have the model's joints bound to spheres (and triangles) in the ragdoll. /bindjoint (J) will bind the currently selected joint, sphere(s) and triangle. <tt>printjointmap</tt> gives some details on current binding.
+</p><p>You might want to place spheres exactly on joints. After doing so, to select one or the other you can use the toggle visibility commands (F5-F8).
+</p><p>The editor will load the quicksave file automatically. To load a new MD5 model, use <tt>loadmodel NAME</tt>. Then do <tt>quicksave</tt> (minus key, left of the equals sign) and it will be loaded automatically next time you run the editor. Use <tt>quicksave</tt>/<tt>quickload</tt> as you work for efficiency.
+</p>
+<h2><span id="More_Information">More Information</span></h2>
+<p>Sauerbraten's ragdoll algorithm was based on an article by David Rosen, Character Physics based on Newtonian Particle Simulation with Angular Constraints.
+</p>
+
+
+</div><div class="wiki-section-links"><a href="/wiki/">Wiki index</a><a href="/docs/">Game and engine documentation</a></div>
+</main>
+</body>
+</html>

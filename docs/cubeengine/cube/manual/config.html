@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;none&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; frame-src https://www.youtube-nocookie.com">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration · Cube Engine</title>
+  <link rel="icon" href="/cube-engine-mirror/assets/favicon.ico">
+  <link rel="stylesheet" href="/cube-engine-mirror/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead engine-masthead">
+    <div class="masthead-lockup">
+      <a class="engine-wordmark" href="/cube-engine-mirror/cubeengine/cube/">Classic Cube</a>
+      <img class="mirror-mark" src="/cube-engine-mirror/assets/subtitle.png" alt="Un-official Mirror" width="761" height="86">
+    </div>
+  </header>
+  <div class="site-layout">
+    <nav class="legacy-nav" aria-label="Main navigation">
+      <a href="/cube-engine-mirror/cubeengine/cube/"><img src="/cube-engine-mirror/assets/cubeicon_home.gif" alt="">Home</a>
+      <a href="/cube-engine-mirror/cubeengine/"><span class="legacy-cube-mark" aria-hidden="true"></span>Engine</a>
+      <a href="/cube-engine-mirror/"><span class="legacy-cube2-mark" aria-hidden="true"></span>Cube 2</a>
+      <a href="/cube-engine-mirror/cubeengine/cube/files/"><img src="/cube-engine-mirror/assets/cubeicon_files.gif" alt="">Files</a>
+      <a href="/cube-engine-mirror/cubeengine/cube/source/"><span class="legacy-code-mark" aria-hidden="true"></span>Source Code</a>
+      <a href="/cube-engine-mirror/cubeengine/cube/manual/" aria-current="location"><img src="/cube-engine-mirror/assets/book.gif" alt="">Docs</a>
+      <a href="/cube-engine-mirror/cubeengine/cube/screenshots/"><span class="legacy-gallery-mark" aria-hidden="true"></span>Gallery</a>
+      <a href="/cube-engine-mirror/wiki/"><img src="/cube-engine-mirror/assets/wiki.gif" alt="">Wiki</a>
+    </nav>
+    <main id="main" class="site-panel doc">
+    <p class="breadcrumb"><a href="/cube-engine-mirror/cubeengine/cube/">Cube</a> / Manual</p>
+    <h1>Configuration</h1>
+    <nav class="cube-manual-nav" aria-label="Cube manual"><a href="/cube-engine-mirror/cubeengine/cube/manual/">Overview</a><a href="/cube-engine-mirror/cubeengine/cube/manual/config.html" aria-current="page">Configuration</a><a href="/cube-engine-mirror/cubeengine/cube/manual/game.html">Gameplay</a><a href="/cube-engine-mirror/cubeengine/cube/manual/editing.html">Map editing</a><a href="/cube-engine-mirror/cubeengine/cube/manual/editref.html">Editing reference</a><a href="/cube-engine-mirror/cubeengine/cube/manual/history.html">Release history</a></nav>
+    <div class="cube-manual-chapter">
+      <p>
+					<h2>Instructions for running cube</h2><div class="manual-part">
+									<p> Install, and run the cube.bat. Needs a decent &amp; compliant 
+											OpenGL implementation. before you do, you may want to look at the config which 
+											is in "autoexec.cfg" and which should be fairly familiar if you ever played a 
+											quake style game. If you want to rebind your keys, see the "bind" command 
+											below. press ESC to go into the menu with many useful commands. 
+									</p>
+									<p>Cube derives its simplicity from some rather brute force rendering 
+											methods, and as such it needs a decent machine to get good visual quality. 
+											It runs best with "vertical sync" OFF and at high refresh rates (you may get 
+											excessive LOD/FPS variance otherwise). 
+									</p>
+									<p>absolute minimum spec: p200 with tnt2/v3 (15-20 fps @640 depending on 
+											map)<br/>
+											reccommended spec: p500 with gf1/radeon or better (50-60 fps on most maps)<br/>
+											ideal spec: 1ghz and gf3/radeon8500 or better (fluent in all cases)</p>
+									<p>Most frequent FAQs:</p>
+									<ul>
+										<li>
+											<em>I have an amazing graphics card but Cube still runs at 9 fps!<br/>
+												</em>Cube is somehow running on software OpenGL. This can happen because you 
+												are on a default windows install and haven't installed the latest drivers for 
+												your card, or similarly on Linux the system is using Mesa instead 
+												of accellerated drivers.<br/>
+											
+										</li><li>
+											<em>Cube runs, but I can't shoot anything / rockets blow up in my 
+													face!<br/>
+												</em>Cube uses OpenGL to find out what position in the 3d world the 
+												crosshair is pointing at. If you have old/buggy drivers, or drivers for a badly 
+												supported card, it may be that this feature is broken. Your only solution is to 
+												install better/newer drivers, or failing that, buy a new card.<br/>
+											
+										</li><li>
+											<em>When I run cube it fails not finding some texture or other!<br/>
+												</em>You are running the cube executable directly, use cube.bat or cube_unix 
+												scripts from the main directory instead. On linux, make sure it is chmod-ed 
+												correctly.<br/>
+											
+										</li><li>
+											<em>I compiled from source but now I can't connect to multiplayer 
+													servers!<br/>
+												</em>You failed to read the readme that comes with the source in its entirety. 
+												Do so and all will become clear.</li></ul>
+									<p> </p>
+								</div><h2>Command line options</h2><div class="manual-part">-d runs a dedicated server
+										<br/>
+										<p>
+										Default is a non-dedicated server with only a single client. Dedicated servers 
+										run in the shell only (no graphics), with increased priority yet use very 
+										little cpu time &amp; memory, so you can run one in the background, or at the 
+										same time with a client if you want to host a game. Server port is fixed 
+										at 28765, with 28766 being used for the server info requests (both UDP).
+										</p><p>-wX sets desired screen width to X, default is -w640
+											<br/>
+											-hY sets desired screen height to Y, default is -h480
+											<br/>
+										-t runs windowed
+										</p><p>
+										-uN sets the server upstream bandwidth to N bytes per second. only set this 
+										parameter if you know what you are doing, specifying a wrong value is worse 
+										than not specifying it at all.
+										</p><p>
+										-nN sets the server description, for people pinging the server. usually does 
+										not need to be set if you have a descriptive domain name already, but if you 
+										set it, keep it short as it may otherwise be truncated, i.e. 
+										-nBobsInstagibServer
+										</p><p>
+										-iIP sets the server ip to IP. this option is only useful for people running on 
+										machines with multiple network interfaces.
+										</p><p>
+										-mM sets the master server to use for either server (registering) and client 
+										(updating) to M. M is the base url of the master server and has to end in a / 
+										and without a http:// prefix, the default is 
+										wouter.fov120.com/cube/masterserver/. If you want your server to be private and 
+										not report to the masterserver, use -mlocalhost.
+										</p><p>
+										-pPASS sets the server password to PASS. Only clients that use the command 
+										"password PASS" will be able to connect.
+										</p><p>
+										-cN sets the maximum number of players that can play on this server to N 
+										(default 4). If more players try to connect they will get a "server full" 
+										message. 
+									</p><p></p>
+								</div><h2>General console commands and configuration</h2><div class="manual-part"><pre>    bind K A      </pre>
+										binds key K to commands A (see console language below for what you can put in 
+										A). To find out what key names and their default bindings are, look at 
+										data/keymap.cfg, then add bind commands to your autoexec.cfg.
+										<pre>    alias N A      </pre>
+										binds name N to commands A, after which you can use N as a shortcut for A. You 
+										may re-bind N as often as you like, and bind N again within the execution of A 
+										etc.
+										<pre>    quit      </pre>
+										quits without asking.
+										<pre>    forward / backward / left / right      </pre>
+										move you in said direction (defaults to cursor keys).
+										<pre>    attack      </pre>
+										fires the current weapon. default = left mouse
+										<pre>    jump      </pre>
+										triggers a jump. default key space &amp; right mouse.
+										<pre>    invmouse B      </pre>
+										sets mouse to "flight sim" mode if B is not 0
+										<pre>    sensitivity S      </pre>
+										sets mouse sensitivity (see autoexec.cfg). with sensitivityscale
+										you can specify a number that the sensitivity is divided by.
+										<pre>    fov N      </pre>
+										sets your FOV to 10..120.
+										<pre>    minmillis N      </pre>
+										Sets the minimum number of milliseconds a frame should take. This is for very 
+										fast machines that run Cube at hundreds of fps. Default is 5, i.e. try to stay 
+										close to 200fps. This command is not exact, i.e. the precise delay it generates 
+										depends on OS and other factors... experiment with your ideal setting. To turn 
+										it off, simply set it to 0.
+										<pre>    fog N      </pre>
+										sets fog distance to N (default currently 160). You can do this for tweaking 
+										the visual effect of the fog, or if you are on a slow machine, setting the fog 
+										to a low value can also be a very effective way to increase fps (if you are 
+										geometry limited). Try out different values on big maps / maps which give you 
+										low fps.
+										<pre>    fogcolour C      </pre>
+										Sets fog and clearing colour to C, the default being 0x8099B3. This and the fog 
+										variable can be set in the map specific .cfg file.
+										<pre> dynlight R      </pre>
+										determines wether dynamic shadows &amp; lights are rendered, providedjust 
+										incase they slow your fps down too much. With radius you can specify the 
+										radius of a dynamic light (default 16), smaller to maybe gain some speed (0 is 
+										off entirely), or bigger to see the effect of dynamic shadows more dramatically 
+										(try shooting it past some pillars that have a dark area on the other side... 
+										or use the "gamespeed" variable).
+										<pre>    lighterror E      </pre>
+										Allows you to finetune the amount of "error" the mipmapper/stripifier allow 
+										themselves for changing lightlevels. Set to 1 for maximum light quality at the 
+										expense of fps, set to some high value to gain fps but with messier lighting 
+										(only helps if you are geometry limited). Default = 8. If you change this 
+										during play, you have to do a "recalc" to see the effect.
+										<pre>    watersubdiv N      </pre>
+										determines the subdivision of the water surface in maps, which can greatly 
+										affect fps on slow machines. Must be a power of 2: 4 is the default, 8 is 
+										recommended for people on slow machines, 2 is nice for fast machines, and 1 is 
+										quite OTT. See "waterlevel" (edit reference) on how to add water to your own 
+										levels.
+										<pre>    maxparticles N  </pre>
+										Sets the maximum number of particles rendered at any one time. If more 
+										particles are generated than this number, the oldest ones are culled, so you 
+										can safely set this number relatively low without loss of information. default 
+										1000.
+										<pre>    screenshot      </pre>
+										writes out "screenshots/screenshotN.bmp", where N is the number of milliseconds 
+										since cube was launched (default key = F12).
+										<pre>    musicvol n      </pre>
+										<pre>    soundvol n      </pre>
+										sets the music/sound volume from 0 to 255
+										<pre>    soundbufferlen n      </pre>
+										(default 512) tweak this if you experience stuttering or lagging sound
+										<pre>    gamma n      </pre>
+										sets the hardware gamma value to n percent (default 100). May not work if your 
+										card/driver doesn't support it.
+										<pre>    hidestats b      </pre>
+										turns on/off display of fps/rendering stats on the HUD (default = 1).
+										<pre>    maxroll n      </pre>
+										sets the maximum value your display will roll on strafing (0..20, default = 3)
+										<pre>    crosshairsize n      </pre>
+										sets the size of your crosshair, 0 being off (default = 3)
+										<pre>    crosshairfx b      </pre>
+										turns on or of crosshair effects (default 1). when on, the crosshair will go 
+										grey when the weapon is reloading, orange when health &lt;= 50, or red when 
+										&lt;=25.
+										<pre>    exec C      </pre>
+										executes all commands in config file C.
+										<pre>    newmenu N      </pre>
+										creates a new menu with name N. All following menuitem commands will apply to 
+										this menu
+										<pre>    menuitem N A      </pre>
+										<pre>    menuitem A      </pre>
+										creates a new menuitem with description N and action A. if you only specify 1, 
+										then it will be used for both the description and the action. See 
+										data/menus.cfg for examples.
+										<pre>    showmenu N      </pre>
+										displays the menu with name N previously defined, and allows the user to pick 
+										an item with the cursor keys. Upon pressing return, the associated action will 
+										be executed. pressing ESC will cancel the menu.
+										<pre>    history N     </pre>
+										Executes the Nth command in the command line history. For example, binding 
+										"history 0" to a key allows you to quickly repeat the last command typed in 
+										(useful for placing many identical entities etc.)
+										<pre>    keymap K N A      </pre>
+										sets up the keymap for key code K with name N and default action A. You should 
+										never have to use this command manually, use "bind" instead.
+										<pre>    lightscale N      </pre>
+										used to finetune the "overbright lighting" rendering feature when enabled: 
+										lower numbers make the scene brighter, default = 4. After changing this value, 
+										you need to use "recalc" to see the differences.
+										<pre>    particlesize P      </pre>
+										scales all particles by percentage P.
+										<p>
+										To use overbright lighting, your card needs to support the 
+										"EXT_texture_env_combine" extension (Nvidia from TNT1 and upwards, ATI from 
+										rage128/radeon and upwards, but not on voodoos afaik). Overbright lighting 
+										uses a different lighting model (lights that overlap "add" rather use the 
+										biggest of the two, and lightsources have an exponential rather than linear 
+										model), so lighting may look different depending on how the mapper placed the 
+										lights. Maps should be made with additive/exponential lighting in mind, 
+										however, because soon everyone will have a card that supports this 
+										extension.
+										</p><p>
+										Do not confuse "lightscale" with "gamma", they have different effects. It is 
+										best to leave "lightscale" at the default and tune gamma to get the right 
+										brightness level for your situation, but you can tune the other way around if 
+										you find the saturation level of a certain gamma level more important. changing 
+										the lightscale will have an effect on the distribution of lightsources (higher 
+										lightscale will make them more like spotlights). Generally, gamma needs to be 
+										lower compared to older cube releases.
+										</p><p> </p>
+									
+								</div><h2>Console Language</h2><div class="manual-part">Cube's console language is similar to console languages of other 
+										games (e.g. Quake), but is a bit more powerful in that it is almost a full 
+										programming language.
+										<p>
+										What is similar to quake is the basic command structure: commands consist of 
+										the command itself, followed by any number of arguments seperated by 
+										whitespace. you can use "" to quote strings with whitespace in them (such as 
+										the actions in bind/alias), and whereever a command is required you can also 
+										use ; to sequence multiple commands in one.
+										</p><p>What is new compared to quake is that you can evaluate aliases and expressions. 
+											You can substitute the value of an alias as an argument by prefixing it with a 
+											"$" sign, i.e.: <code>echo The current value of x is $x</code>
+										You can even substitute the values of console variables this way, i.e $fov 
+										gives the current fov. Some aliases are set automatically, for example $arg1 to 
+										$argN are set if you supply arguments when you execute an alias.
+										</p><p>There are two alternative ways to "" to quote a string: () and []. They work in 
+											the same way as "", with the difference that they can be nested infinitely, and 
+											that they may contain linefeeds (useful for larger scripts). () is different 
+											from [] in that it evaluates the commands contained in it _before_ it evaluates 
+											the surrounding command, and substitutes the results. () bracketed strings are 
+											called expressions, and combined with some commands made especially for 
+											"programming", you have a minimal language:
+											</p><pre>    + A B      </pre>
+											<pre>    - A B      </pre>
+											<pre>    * A B      </pre>
+											<pre>    div A B      </pre>
+											<pre>    mod A B      </pre>
+											(add, substract, multiply, divide, modulo): these all work like the integer 
+											operators from other languages. Example:
+											<br/>
+											<code>echo x squared is (* $x $x)</code>
+											<pre>    = A B      </pre>
+											<pre>    &lt; A B      </pre>
+											<pre>    &gt; A B      </pre>
+											<pre>    strcmp A B      </pre>
+											(equals, lessthan, greaterthan, stringcompare): comparison operators that 
+											return 1 for true and 0 for false.
+											<pre>    if cond true false      </pre>
+											executes the true or false part depending on wether cond is "0" or 
+											something else. Example:
+											<br/>
+											<code>if (&lt; $x 10) [ echo x is $x ] [ echo x is too big ]</code>
+											<pre>    loop N body      </pre>
+											evaluates body N times, and sets the alias "i" from 0 to N-1 for every 
+											iteration. Example:
+											<br/>
+											<code>loop 10 [ echo $i ]</code>
+											<pre>    while cond body      </pre>
+											evaluates body while cond evaluates to true. Note that cond here has to have 
+											[], otherwise it would only be evaluated once. Example (same result as the 
+											"loop" example):
+											<br/>
+											<code>alias i 0; while [ (&lt; $i 10) ] [ echo $i; alias i (+ $i 1) ]</code>
+											<pre>    concat S...      </pre>
+											concatenates all the arguments into alias "s"
+											<pre>    concatword S...      </pre>
+											same as concat but without spaces between the elements.
+											<pre>    at S N      </pre>
+											grabs the Nth word out of string S and puts it into alias "s"
+											<pre>    onrelease A      </pre>
+											only executes A if the command is executed on the release of a key/button (must 
+											be in an action in a bind or an alias in a bind).
+											<pre>    sleep N C    </pre>
+											executes command C after N milliseconds have passed. only one command can be 
+											sleeping at any one time. gets reset at map load.  
+											<pre>    (millis)      </pre>
+										returns the number of milliseconds since engine start.
+										<p>variables that are only really useful when used as value:
+											</p><pre>    $editing      </pre>
+											true when in edit mode
+											<pre>    $flrceil      </pre>
+										0 when the player looks at the floor, and 2 when looking at the ceiling. 
+									 
+									<p></p>
+									<p> </p>
+									<p></p>
+								</div><h2>How cube works</h2><div class="manual-part">The cube engine is simplicity itself. The whole map consists of a 
+										large 2D array of "cubes", each with a floor and ceiling height, textures (for 
+										floor/ceiling/wall) and other properties. These cubes are grouped 2x2 at a time 
+										recursively into a "quad tree", which is used hold bigger cubes which can be 
+										rendered faster. For those who have edited doom, this is very similar to having 
+										a lot of square sectors but at overlapping sizes. This is results in a map that 
+										can have no room over room (yet), and is pretty cubic, except for the odd 
+										slope/slant here and there.
+										<p>
+										The floor size of a single unit (single cube) is similar to about 16x16 units 
+										in games such as doom &amp; quake, so a staircase step is usually 1 unit, a 
+										wall 8 units high etc.
+										</p><p>
+										Cube renders this world by first determining which cubes are visible using a 
+										"dynamic occlusion culling" algorithm and frustrum culling. You can see the 
+										effect of this when you switch to edit mode (E), and then fly out above a map: 
+										you'll see parts of the map dropping away as you move. The remaining cubes are 
+										then rendered in their most efficient size (i.e. cube will render a mixture of 
+										1x1 2x2 4x4 etc. size cubes, depending on wether they have the same properties: 
+										height, texturing etc.).
+										</p><p>
+										if you are on a fast machine, or you are playing a simple/small map, cube will 
+										simply render all of these visible cubes (this is indicated by LOD at its 
+										maximum of 250 on the hud). Cube can however make complex maps run fast even on 
+										slower computers by a technique called LOD: this will render cubes that are 
+										further away using bigger approximations (2x2 and up), even the properties of 
+										the constituent cubes don't match exactly. This reduces the amount of polys to 
+										be rendered tremendously, and thus allows even slow machines to have a 
+										consistent frame rate (cube will adapt the LOD figure every frame to aim for 
+										the fps you specify). The downside is of course that if the approximations are 
+										visible closeup, this can lead to ugly graphical glitches (this is called 
+										"popup" because it changes as you move). So in the end the choice is up to you: 
+										good fps or constant visual quality (most engines only cater for the latter).
+										</p><p>
+									
+					 </p>
+				</div></p>
+		<p></p>
+    </div>
+  </main>
+  </div>
+  <footer class="site-footer">Unofficial mirror of Classic Cube</footer>
+</body>
+</html>

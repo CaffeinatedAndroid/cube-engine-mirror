@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release history · Cube Engine</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <main id="main" class="site-panel doc">
+    <p class="breadcrumb"><a href="/cubeengine/cube/">Cube</a> / Manual</p>
+    <h1>Release history</h1>
+    <nav class="cube-manual-nav" aria-label="Cube manual"><a href="/cubeengine/cube/manual/">Overview</a><a href="/cubeengine/cube/manual/config.html">Configuration</a><a href="/cubeengine/cube/manual/game.html">Gameplay</a><a href="/cubeengine/cube/manual/editing.html">Map editing</a><a href="/cubeengine/cube/manual/editref.html">Editing reference</a><a href="/cubeengine/cube/manual/history.html" aria-current="page">Release history</a></nav>
+    <div class="cube-manual-chapter">
+      <p>
+					<h2>CHANGE HISTORY LOG (reverse chronological)</h2><div class="manual-part">
+									<p>
+											</p><p></p>
+										
+								</div><h2>[2005_08_11]</h2><div class="manual-part">
+									<p>
+											</p><ul>
+												<li>
+												new maps (kurt kesler, JCDPC, makke, mitaman, nieb, fanatic, dcp, spentron, 
+												jf), new mapmodels (dcp, tentus), new songs (fanatic, dcp), textures (various), 
+												pickups/weapons (dcp)
+												</li><li>
+												jumppad velocity Z cancellation (better jumps)
+												</li><li>
+												fixes where illegal protocol could corrupt client state
+												</li><li>
+												vdelta edit/remip fix
+												</li><li>
+												out of memory error when shooting rockets at HOM fixed
+												</li><li>
+												listen server functionality removed
+												</li><li>
+												SP tweaks: slowest monsters move a liiitle faster, some fire a little faster, 
+												rhino has 10% bigger bounding box, all monsters search a little bit longer when 
+												stuck
+												</li><li>
+												fixes for sound crashing on linux when no sound device available
+												</li><li>
+												command "minmillis" regulates fps on very fast machines (see docs).
+												</li><li>
+												maxclients setting for dedicated servers / serverbrowser displays FULL if 
+												maxclients reached
+												</li><li>
+												stereo sound effects
+												</li><li>
+												auto cfg file saving in config.cfg (defaults.cfg runs if no config.cfg, 
+												autoexec.cfg overrides both)
+												</li><li>
+												source mostly 64bit clean, initial testing on amd64 shows everything working
+												</li><li>
+												variable "soundbufferlen" allows people to tweak sound under linux
+												</li><li>
+												in non-arena MP modes, players are automatically respawned when dead for 10 
+												seconds
+												</li><li>
+												"sleep" command can be chained and doesn't give linux compiler errors anymore
+												</li><li>
+												jumping on top of monsters or players heads doesn't get you stuck anymore
+												</li><li>
+												client &amp; server console now properly flushed for piping purposes
+												</li><li>
+												increased sensitivity range
+												</li><li>
+												(millis) expression returns milliseconds since engine start
+												</li><li>
+												screenshots moved to own folder
+												</li><li>
+												removed outdated minlod &amp; fpsrange commands, maps are now always rendered 
+												at maximum detail
+												</li><li>
+													gldepthmask fix for linux i810</li></ul>
+										
+								</div><h2>[2004_05_22] fix</h2><div class="manual-part">
+										<p> </p>
+										<ul>
+											<li>
+											put in workaround for buggy ATI drivers (glReadPixels() result)
+											</li><li>
+												tweaked kickback strength for various weapons</li></ul>
+									
+								</div><h2>[2004_05_22]</h2><div class="manual-part">
+									<p>
+											</p><ul>
+												<li>
+												"sleep" command for delayed execution/triggers
+												</li><li>
+												LOTS of great new SP and DM maps!
+												</li><li>
+												textures are now pre-cached on map load, meaning smoother start of a level, 
+												slightly faster startup time
+												</li><li>
+												name is now is maximum 15 characters, say text max 80
+												</li><li>
+												monsters animate independently
+												</li><li>
+												monsters and players now show "jump" pose when airborne, and lagged players are 
+												shown differently too
+												</li><li>
+												water now always renders correctly on top of heighfields
+												</li><li>
+												fixed crash on coopedit add entity
+												</li><li>
+												weapons have a very subtle kickback for a better shooting "feel"
+												</li><li>
+												added a few new trigger types &amp; models (see newent trigger)
+												</li><li>
+												rewrote model/mapmodel handling. each map can now define its own set of 
+												mapmodels to use, see default_map_settings.cfg
+												</li><li>
+												players/monsters now show death animation, and correctly drop using physics 
+												also after death
+												</li><li>
+												"sensitivityscale" variable for lower sens
+												</li><li>
+												randomness in lighting is now the same every time, even with dynamic light
+												</li><li>
+												monsters don't get stuck in the air anymore when shooting/getting hit etc.
+												</li><li>
+												large set of new SP &amp; DM maps!
+												</li><li>
+												Completely new soundtrack yet again... this time by Fanatic (Marc A. Pullen).
+												</li><li>
+												new textures available! look in packages/dg, and at the end of 
+												default_map_settings.cfg
+												</li><li>
+												a large set of new map models courtesy of dcp (see the new entity menus)
+												</li><li>
+												"particlesize" command
+												</li><li>
+												"musicvol" fixed
+												</li><li>
+													new enet that fixes double player bug on high pings</li></ul>
+										
+								</div><h2>[2003_12_23]</h2><div class="manual-part">
+										<ul>
+											<li>
+											servers can be password protected (see -p and password)
+											</li><li>
+											multiplayer insta/tactics arena modes (see "mode" or the menu).
+											</li><li>
+											improved mapmodel physics and configurability, so that they can now be used for 
+											bridges / room over room and other cool uses. See the new "mapmodel" / 
+											"loadmodel" commands, and maps like zippie/aard3/cellar/dragon/matador/kmap2 
+											for examples of the bridge mapmodel.
+											</li><li>
+											fixed farplane clipping bug
+											</li><li>
+											demo recording &amp; playback for multiplayer (experimental feature). See 
+											"record", "stop", and "demo" commands.
+											</li><li>
+											"fogcolour" &amp; "scalelights" commands
+											</li><li>
+											textures now automatically resized to max size supported by driver (mainly for 
+											voodoo3 under linux)
+											</li><li>
+											server now properly resets its state when no players are connected
+											</li><li>
+											added mp3/ogg playback (for the "music" command)
+											</li><li>
+											added the official cube soundtrack (by pingpong) to the distribution (plays on 
+											all DM maps)
+											</li><li>
+											new start map (metl3)
+											</li><li>
+											models now lit subtly according to surrounding light level &amp; colour.
+											</li><li>
+											singleplayer tweak: slower monsters now move a bit faster, all monsters a bit 
+											easier on lower skill levels
+											</li><li>
+											new enet that fixes server browser crash on linux
+											</li><li>
+											added "jumppad" entity (look at the map "zippie" for an example).
+											</li><li>
+												fixed bug that caused rockets to hover around indefinitely</li></ul>
+									
+									<p></p>
+									<p></p>
+		</div><h2>[2002_10_28]</h2><div class="manual-part"><ul>
+						<li>
+							[*nix only] fixed serverbrowser hanging</li>
+					</ul>
+					<p></p>
+				
+			</div><h2>[2002_10_20]</h2><div class="manual-part"><ul>
+						<li>
+							fixed server with &gt;8 clients crash bug</li>
+					</ul>
+					<p></p>
+				
+			</div><h2>[2002_10_16]</h2><div class="manual-part"><ul>
+						<li>
+						added full source code to the distribution
+						</li><li>
+						clients can get list of servers from master server (see updatefrommaster)
+						</li><li>
+						added hudguns
+						</li><li>
+						servers update the masterserver automatically when run (see -m)
+						</li><li>
+						server browser, servers are now pinged and map/player info displayed
+						</li><li>
+						server allows setting of ip address and description
+						</li><li>
+						player physics are now run at a minimum of 50fps, allowing correct movement 
+						&amp; jumping even at very low fps
+						</li><li>
+						added random landscape generator (see "perlin")
+						</li><li>
+						single player game load and save (see "savegame" and "loadgame")
+						</li><li>
+						improved server correct timer uptime from 49 days to 31 years (on unix).
+						</li><li>
+						unlimited undo, unlimited size undo/copy/paste (see "undomegs")
+						</li><li>
+						sounds are now scriptable (see "sound" and "registersound")
+						</li><li>
+						new trigger types (invisible and end of map)
+						</li><li>
+						"trigger" command
+						</li><li>
+						tweaked physics
+						</li><li>
+						new "fog" variable (for visual effect and performance tweaking)
+						</li><li>
+							network throtling on lan fixed (eihrul)</li>
+					</ul>
+					<p></p>
+					<p></p>
+				
+			</div><h2>[2002_06_24]</h2><div class="manual-part"><ul>
+						<li>
+						mode 0 is now normal ffa
+						</li><li>
+						maps now all load a next map in all modi (user definable)
+						</li><li>
+						when monsters wake up in sp depends on what angle you approach them and your 
+						distance
+						</li><li>
+						you can control the menus using the mousewheel now
+						</li><li>
+						all the stronger monsters are now afraid to jump of heights &gt; 4 cubes, 
+						unless they are badly hurt
+						</li><li>
+						"savemap" now also works without arguments
+						</li><li>
+						new "history" command
+						</li><li>
+						new "select" command (allows creating complex geometry from script)
+						</li><li>
+						tiny scripting language (as extension of the console command language).
+						</li><li>
+						scripted triggers (see "trigger").
+						</li><li>
+						per map and per package configuration scripts (custom textures, music, 
+						scripting etc). see map/savemap.
+						</li><li>
+						new "music" command
+						</li><li>
+						entering in edit mode in mode -2 now resets monsters and puts them asleep.
+						</li><li>
+						"entproperty" command allows finetuning of entity parameters
+						</li><li>
+						say/echo/saycommand now take any number of arguments
+						</li><li>
+						fixed multiplayer map reloading issues
+						</li><li>
+						optimised wqd on maps with lots of sky
+						</li><li>
+						added "loyalty" and other fun things to monster AI
+						</li><li>
+						added new monsters
+						</li><li>
+						greatly increased RL speed (not for monsters)
+						</li><li>
+						HOM cases of heightfields next to higher platforms solved
+						</li><li>
+						"lighterror" tuning variable
+						</li><li>
+						model interpolation
+						</li><li>
+						disconnect now automatically reconnects to local server
+						</li><li>
+						command line history (up &amp; down keys)
+						</li><li>
+						hud now shows player in crosshair
+						</li><li>
+						coloured light: you can use 0..255 (white light) or a hexadecimal 0xRRGGBB 
+						(coloured).
+						</li><li>
+						cleaned up the hud rendering and put in a higher res font.
+						</li><li>
+						"overbright lighting" (works on all recent 3d cards, see "lightscale"). Reduce 
+						your "gamma" setting.
+						</li><li>
+						new additive / exponential light model, for use with overbright.
+						</li><li>
+						savemap now keeps backups of all previous versions of the map (automatic 
+						versioning)
+						</li><li>
+						optimised a lot of code: occlusion culler, lighting, md2 rendering, monster AI 
+						&amp; physics.
+						</li><li>
+						"maxparticles" variable added.
+						</li><li>
+						added cheap framerate booster, see "skipgeometry"
+						</li><li>
+							shotgun/chaingun/rifle now also apply a "push" on the target</li>
+					</ul>
+				
+				<p></p>
+				<p></p>
+				</div><h2>[2002_04_10]</h2><div class="manual-part"><ul>
+						<li>
+						"skill" level now affects monster behaviour in both SP and DMSP (mainly speed 
+						of decision making)
+						</li><li>
+						hitscan monsters now have a "lag" in their aiming (see gameplay).
+						</li><li>
+						sounds: water enter/exit, monster wake up, door rumble
+						</li><li>
+						some colour coding for gridlines in editmode: red for tags and green for 
+						heightfields
+						</li><li>
+						SP triggers / opening cubes (see "edittag" &amp; "newent trigger")
+						</li><li>
+						viewkick
+						</li><li>
+						some particles have gravity, and they spread better. some improved gfx.
+						</li><li>
+						new variable "crosshairfx"
+						</li><li>
+						increased undo/copy/paste buffers to 128^2 cubes max
+						</li><li>
+							fixed DMSP bugs</li>
+					</ul>
+					<p></p>
+				
+			</div><h2>[2002_03_25]</h2><div class="manual-part"><ul>
+						<li>
+						minimal classic SP functionality
+						</li><li>
+							console improvements:  <ul>
+								<li>
+								paste to console (ctrl-V), on win32
+								</li><li>
+								console aliases (see "alias")
+								</li><li>
+								command line completion (press TAB) for variables/commands/aliases
+								</li><li>
+								variables show their current value with no args, or range with wrong args
+								</li><li>
+									keyrepeat on in console</li>
+							</ul>
+						</li><li>
+						added server menu that automatically sorts &amp; remembers servers connected to
+						</li><li>
+						map models (see "newent")
+						</li><li>
+						added water rendering &amp; physics (see "waterlevel" and "watersubdiv").
+						</li><li>
+						map voting (usemultiplayer-&gt;vote menu)
+						</li><li>
+						fixed bug that could cause a "double kill" on a lagged player
+						</li><li>
+						"hidestats" command
+						</li><li>
+						hardware gamma correction (see "gamma")
+						</li><li>
+						MOUSE4 &amp; MOUSE5 are now available to bind mousewheel actions to
+						</li><li>
+						optimisations to occlusion culler
+						</li><li>
+						enet fixes (eihrul), backwards incompatible
+						</li><li>
+							map copying via server (eihrul), see "sendmap"/"getmap" </li>
+					</ul>
+				 
+				<p></p>
+			</div><h2>[2002_02_01]</h2><div class="manual-part"><ul>
+						<li>
+						simple DMSP style single player game with monsters! see single player section 
+						in gameplay docs for info.
+						</li><li>
+						shotgun from 1000 to 1400 msec reload (like doom2 double barrelled, fist from 
+						500 to 250 msec.
+						</li><li>
+						added crosshairsize &amp; maxroll commands
+						</li><li>
+						damage blends screen red
+						</li><li>
+						fixed endianness problems on ppc (eihrul)
+						</li><li>
+						fixed teleport trigger
+						</li><li>
+						uses completely new network library by eihrul (UDP instead of TCP), much 
+						improved pings, server scalability &amp; stability under packet loss etc.
+						</li><li>
+							a standalone *nix version of the server, that doesn't require sound &amp; video 
+							dyn link libs.</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_12_20] aka "first public release"</h2><div class="manual-part"><ul>
+						<li>
+						added extensive editing tutorial
+						</li><li>
+						fixed "fullbright"
+						</li><li>
+						collision on any size corners now works again
+						</li><li>
+						increased friction tiny bit
+						</li><li>
+						improved RL physics (more damage close up)
+						</li><li>
+						cg only makes quad sound once per +attack
+						</li><li>
+						fixed velocity bug
+						</li><li>
+						made editmode &amp; gamespeed cheatproof
+						</li><li>
+						instagib/efficiency work, arena sort of works
+						</li><li>
+						item spawns are heard at correct distance
+						</li><li>
+						item pickup is now server side
+						</li><li>
+						ammo and health respawn speed is now depedant on number of players
+						</li><li>
+						fixed movement keys (holding both strafe keys at once could cancel movement 
+						altogether in some sequence).
+						</li><li>
+						console history browsing (keypad - and +)
+						</li><li>
+						word wrap in console output
+						</li><li>
+						fixed lighting bug on big corners
+						</li><li>
+						esc now cancels commandline
+						</li><li>
+							fixed bug in recursive use of "bind"</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_12_16]</h2><div class="manual-part"><ul>
+						<li>
+						fixed bug that would generate incorrect mips with coopedit
+						</li><li>
+						added more buffering to server, which makes connections much more stable.
+						</li><li>
+						name/team changes correctly updated and displayed
+						</li><li>
+						teamplay now works, teammates shown in blue (temp)
+						</li><li>
+						newent/delent now work in coop editing
+						</li><li>
+						editing solid/space, and paste/undo now recalculates the light in the direct 
+						environment automatically.
+						</li><li>
+						fixed bug in savemap optimizer
+						</li><li>
+						added game modes (see "mode")
+						</li><li>
+						items reset across map load
+						</li><li>
+						selection size is shown in edit mode.
+						</li><li>
+						probably fixed weird "void" bug on some systems
+						</li><li>
+						slowmotion feature ("gamespeed")
+						</li><li>
+						dynamic light radius can be specified
+						</li><li>
+						teleport delay to avoid crash when looped
+						</li><li>
+						changed way entity coordinates are determined.
+						</li><li>
+						bounded light radius to 32
+						</li><li>
+							fixed bug in occlusion code that would incorrectly cull cubes at distant 
+							shallow angles.</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_12_03]</h2><div class="manual-part"><ul>
+						<li>
+						streamlined the opengl code, now all surfaces cull correctly, minimised 
+						overdraw on corners
+						</li><li>
+						greatly optimized heighfield rendering, generates only a third or so of the 
+						vertices it did before.
+						</li><li>
+						improved selection on heightfields
+						</li><li>
+						savemap does a little "optimizing" on invisible textures to correct sloppy 
+						editing, which helps the mipmapper.
+						</li><li>
+						bumped from version 2 to 3 mapformat: lighting data not saved anymore, but 
+						recalced on map load. This allows maps to keep up with lighting algorithm 
+						changes, and shrinks map sizes dramatically (aard1.cgz is now a mere 3k).
+						</li><li>
+						fully dynamic shadows &amp; lights (currently only on rockets).
+						</li><li>
+						adding/deleting light sources now automatically recalcs, manual "recalc" is 
+						deprecated.
+						</li><li>
+						made light mipmapping less inacurate, at the cost of some polys in some maps.
+						</li><li>
+						added a "median cut" to the lighting code, which smooths out jaggies on harsh 
+						shadows.
+						</li><li>
+						reengineered lighting code... insanely fast, but slightly different results 
+						sometimes.
+						</li><li>
+						added acurate frustrum culling to the occlusion culling mechanism (for pitch 
+						-45..45 cases, and floor/ceil culling). reduces polys yet again 20 to 30% on 
+						average.
+						</li><li>
+						more acurate and stable fps display
+						</li><li>
+						added "slope", "arch" and "archvertex" commands.
+						</li><li>
+						players "bleed" when you hit em, give off correct sound at distance
+						</li><li>
+						fullbright fix0red
+						</li><li>
+						very cool texture replacement command ("replace")
+						</li><li>
+						binding mousekeys for editmode works now, "attack" is same a selection, "jump" 
+						now works.
+						</li><li>
+						you can now edit the upper wall of a non-solid cube seperately from lower wall 
+						(keypad 7 &amp; 4).
+						</li><li>
+							bumped from version 1 to 2 mapformat. old maps will be automatically converted 
+							on save, but be sure to keep backups just incase.</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_11_16]</h2><div class="manual-part"><ul>
+						<li>
+						added high precision dynamic occlusion culling (reduces polys 1.5x to 10x, 
+						depending on map &amp; viewpoint).
+						</li><li>
+						entity culling too
+						</li><li>
+						one more case of HOM fix0red (ceilings &amp; floors)
+						</li><li>
+						menu improvements (esc goes back, remembers state)
+						</li><li>
+						"mapmsg" command for setting map title &amp; author
+						</li><li>
+						player talk shows up in different colour
+						</li><li>
+						edit selection grid now "hugs" heightfields
+						</li><li>
+						bigger splash &amp; boost on rockets
+						</li><li>
+						extra pain &amp; death &amp; self-pain sound
+						</li><li>
+						hud icons for health/armour/ammo
+						</li><li>
+						reset pitch upon exit teleport
+						</li><li>
+						proper corner slant collision detection, not enough sliding yet
+						</li><li>
+						some sort of heighfield physics
+						</li><li>
+						skybox 10x further away
+						</li><li>
+						added extensive menu system (press esc..)
+						</li><li>
+						shrunk exe size even more (53k)
+						</li><li>
+							made keymapping external cfg file</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_10_21]</h2><div class="manual-part"><ul>
+						<li>
+						.cube.gz is now .cgz to stop ppl accidentally unpacking maps
+						</li><li>
+						4 HF cubes are now be mipmapped given their 9 verts lie on 1 plane
+						</li><li>
+						more cases of HF HOM fixed (see e.g. metl01 YA)
+						</li><li>
+						full support for 45 degree "corners" between floor levels
+						</li><li>
+						"map" and "savemap" now default to "base" if no package specified
+						</li><li>
+						no more HOM caused by mipmapping, even at LOD 5 etc
+						</li><li>
+						saycommand inserts / on request (default key backquote)
+						</li><li>
+							"exec" command</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_10_17]</h2><div class="manual-part">
+				<p></p><ul>
+							<li>
+							"showmip" command
+							</li><li>
+							overhaul of the scene rendering code to use bigger mips even up close
+							</li><li>
+							minlod command instead of locklod
+							</li><li>
+							player shoots from slightly below eyeheight
+							</li><li>
+							configurable FOV
+							</li><li>
+							much more useful weapon switching: skips current weapon
+							</li><li>
+							improved chaingun gfx
+							</li><li>
+							no more shooting on respawn
+							</li><li>
+							empty input in saycommand produces no output
+							</li><li>
+							smoothed ping display
+							</li><li>
+							no more weird model stance when player is lagged
+							</li><li>
+							teleporters
+							</li><li>
+							ping display
+							</li><li>
+							fixed: wobble at low FPS
+							</li><li>
+							physics: step-up more smooth
+							</li><li>
+							fixed: map load on initial server connect
+							</li><li>
+							models 1 off ground, correct 1/16 scale
+							</li><li>
+								player bounding box 4.1 -&gt; 3.9 cubes height</li>
+						</ul>
+						<p></p>
+						<p>
+					
+				</p>
+			</div><h2>[2001_10_05]</h2><div class="manual-part"><ul>
+						<li>
+							fixed: delent</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_10_04]</h2><div class="manual-part"><ul>
+						<li>
+						fixed: corner lighting
+						</li><li>
+						backup on map save
+						</li><li>
+						run dedicated server at hi pri -&gt; MUCH better network perf
+						</li><li>
+						fullbright, for editing
+						</li><li>
+						map enlarge command
+						</li><li>
+						configurable mousebuttons
+						</li><li>
+						config screen res &amp; full screen
+						</li><li>
+						mouse sensitivity bind
+						</li><li>
+						fixed: lighting on/off flickers -&gt; also drawing less quads now!
+						</li><li>
+						fixed: draw wall textures right-side up
+						</li><li>
+						show entities in edit mode + type
+						</li><li>
+						fixed: old entities kept on "newmap"
+						</li><li>
+						skybox (with few sparkies, thanks to depth buffer trick)
+						</li><li>
+						show/make selection while dragging
+						</li><li>
+						when drag-selecting into the void, use player pos for selection
+						</li><li>
+						disable non draw lagged
+						</li><li>
+						make bigger steps in lod if fps difference is big
+						</li><li>
+						playerstart should take current yaw
+						</li><li>
+						variable light brightness (different start from 255)
+						</li><li>
+						server msg parsing
+						</li><li>
+						client &amp; server item pickup
+						</li><li>
+							item effects on the player</li>
+					</ul>
+					<p>
+				 </p></div><h2>[2001_09_30]</h2><div class="manual-part"><ul>
+						<li>
+						coop network editing!
+						</li><li>
+						corner physics bug
+						</li><li>
+						bal got stuck under ghost?
+						</li><li>
+						interpolation doesnt work
+						</li><li>
+						player height
+						</li><li>
+						players get stuck in eachother
+						</li><li>
+						interpolation of client positions / bound speed of updates
+						</li><li>
+						fps independant velocity?
+						</li><li>
+						jump anim
+						</li><li>
+						removal of non-responding players after n-sec
+						</li><li>
+						messages still cut up server side!!!!
+						</li><li>
+						slowdown of client time (msec!) -&gt; vtdapi.vxd bug
+						</li><li>
+						particle overlapping
+						</li><li>
+						mipmapping off?
+						</li><li>
+						shot/damage doesn't work with player1
+						</li><li>
+						editing client keeps getting gravity
+						</li><li>
+						don't frag editing people
+						</li><li>
+						correct bounding box hits
+						</li><li>
+						frag counts
+						</li><li>
+						lag type display instead of second lag msg
+						</li><li>
+						client gets kicked on wrong protocol
+						</li><li>
+						fade particle faster
+						</li><li>
+						can't frag body
+						</li><li>
+						make dead/lagged people non-solid
+						</li><li>
+						special model stance for edit
+						</li><li>
+						vary minlod when looking down
+						</li><li>
+						server bandwidth status output
+						</li><li>
+						pain sound when shooting others
+						</li><li>
+						allow to start with no sound
+						</li><li>
+						when dead no edit mode
+						</li><li>
+						teamname, soundvol
+						</li><li>
+						play sounds at correct distance
+						</li><li>
+						remove all possible buffer overflows from code
+						</li><li>
+						tweak physics to be smoother / bit less aircontrol
+						</li><li>
+						repeat key for edit mode
+						</li><li>
+						fist/sg/cg/rl weapons graphics/scoring/physics/selection
+						</li><li>
+							improved explosion</li>
+					</ul>
+					<p>
+				 </p></div><h2>[older history deleted]</h2><div class="manual-part">
+					<p>
+				 </p></div></p><p></p>
+    </div>
+  </main>
+</body>
+</html>

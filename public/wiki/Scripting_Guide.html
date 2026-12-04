@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Scripting Guide · Cube 2 Sauerbraten</title>
+<link href="/assets/favicon.ico" rel="icon"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="site-panel doc wiki-article" id="main">
+<p class="breadcrumb"><a href="/wiki/">Cube Wiki</a> / Scripting Guide</p>
+<h1>Scripting Guide</h1>
+    <div><details class="wiki-contents" id="toc"><summary>On this page</summary><div></div>
+<ul>
+<li><a href="#Introduction"> <span>Introduction</span></a></li>
+<li><a href="#CubeScript_Topics"> <span>CubeScript Topics</span></a>
+<ul>
+<li><a href="#Documentation_Revisited"> <span>Documentation Revisited</span></a></li>
+<li><a href="#Getting_Started"> <span>Getting Started</span></a></li>
+<li><a href="#Map_Configuration"> <span>Map Configuration</span></a></li>
+<li><a href="#Menu_Personalization"> <span>Menu Personalization</span></a></li>
+</ul>
+</li>
+<li><a href="#CubeScript_101"> <span>CubeScript 101</span></a>
+<ul>
+<li><a href="#What_happens_at_startup"> <span>What happens at startup</span></a></li>
+<li><a href="#What_happens_on_map_load"> <span>What happens on map load</span></a></li>
+<li><a href="#What_can_I_do_with_scripting_myself.3F"> <span>What can I do with scripting myself?</span></a></li>
+<li><a href="#autoexec.cfg_and_config.cfg"> <span>autoexec.cfg and config.cfg</span></a></li>
+<li><a href="#The_scripting_newbie"> <span>The scripting newbie</span></a></li>
+</ul>
+</li>
+</ul>
+</details>
+<h2><span id="Introduction">Introduction</span></h2>
+<p>Your local documentation (<i>README.html</i>) holds all the commands you can use. It is probably the best reference for the release you're using.
+</p><p>With scripting you can achieve a more personalized Sauerbraten experience. In most cases some simple copy/paste will do the trick. But this guide aims at showing some easy techniques to empower gamers and mappers alike.
+</p><p>Any files you find in your game directory (and sub-directories) ending in .cfg contain CubeScript. Check them out to see what the engine already does via scripting... and how!
+</p>
+<h2><span id="CubeScript_Topics">CubeScript Topics</span></h2>
+<h3><span id="Documentation_Revisited">Documentation Revisited</span></h3>
+<p>The basic command structures of CubeScript are explained on the Scripting Syntax page. Some introductory words on selected commands can be found on this Scripting Commands summary. For programming you should be aware of the flow control possibilities.
+</p>
+<h3><span id="Getting_Started">Getting Started</span></h3>
+<p>Do your first steps with:
+</p>
+<ul><li>Using the Console</li>
+<li>Scripting Tutorial</li>
+<li>CubeScript Tutorial</li>
+<li>rknigh21's CubeScript Tutorial</li></ul>
+<h3><span id="Map_Configuration">Map Configuration</span></h3>
+<p>Scripting for maps is explained on the Map Config and Scripting.
+</p>
+<h3><span id="Menu_Personalization">Menu Personalization</span></h3>
+<p>Scripting for menus is explained on the Scripting Menus.
+</p>
+<h2><span id="CubeScript_101">CubeScript 101</span></h2>
+<h3><span id="What_happens_at_startup">What happens at startup</span></h3>
+<p>Following files get executed:
+</p>
+<pre>if config.cfg doesn't exist:
+  only then do we execute data/defaults.cfg
+  this will - at regular quit of engine -
+  be written into config.cfg
+
+if config.cfg exists:
+  execute it
+
+execute data/menus.cfg
+
+if autoexec.cfg exists:
+  execute it
+</pre>
+<h3><span id="What_happens_on_map_load">What happens on map load</span></h3>
+<pre>data/default_map_settings.cfg is executed
+if they exist
+  packages/ ..PATH-to-package.cfg is executed
+  packages/ ..PATH-to-Map.cfg is executed
+</pre>
+<h3><span id="What_can_I_do_with_scripting_myself?"></span><span id="What_can_I_do_with_scripting_myself.3F">What can I do with scripting myself?</span></h3>
+<p>Whatever you can describe as a combination of CubeScript blocks.
+</p>
+<h3><span id="autoexec.cfg_and_config.cfg"><tt>autoexec.cfg</tt> and <tt>config.cfg</tt></span></h3>
+<p>The engine automatically saves your configuration in <tt>config.cfg</tt>. To automatically run scripting on engine start you need only place them in <tt>autoexec.cfg</tt>.
+</p>
+<h3><span id="The_scripting_newbie">The scripting newbie</span></h3>
+<p>To find out about what you can do, you'll need to know your way around the documentation at least; anything you can break down into single CubeScript commands can be made into a CubeScript Block and thus speed up your everyday use of the engine.
+</p><p>Without being a programmer you might find a lot of this stuff too complicated for your taste, but do not despair! There are some examples on these pages to help you achieve a lot of goals and there are also quite a few scripts ready for download on quadropolis.
+</p><p>But if you really want to get the most out of the engine it is suggested that you at least try getting familiar with some basics of the scripting capabilities! Try reading the page on Scripting Tutorial to see what fundamental know-how this is and how easy it is. Always referr to your local documentation to find basic CubeScript commands and how to use them, anything you want to be executed in sequence can be put inside a CubeScript block - like so:
+</p>
+<pre>// The fullscreen command only works on Linux, OS X, and other UNIX systems.
+doARecalc = [
+fullbright 0
+fullscreen 0
+calclight 2
+savemap
+fullscreen 1
+]
+</pre>
+<p>You can then execute this block simply by calling <tt>doARecalc</tt> ... for example via the console, or from other CubeScript blocks. Another example of a minimal CubeScript to handle a repetitive task: Scripting Commands#prettyscreenshot or from Quadropolis: Pretty Screenshot
+</p>
+
+
+</div><div class="wiki-section-links"><a href="/wiki/">Wiki index</a><a href="/docs/">Game and engine documentation</a></div>
+</main>
+</body>
+</html>
